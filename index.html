@@ -9,20 +9,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-deep: #06131c;
+  --bg-base: #060b16;
   --text: #ffffff;
-  --text-soft: rgba(235, 246, 255, 0.78);
-  --text-muted: rgba(210, 232, 248, 0.58);
-  --accent: #ffffff;
-  --accent-ink: #071924;
-  --glass-surface: rgba(255, 255, 255, 0.085);
-  --glass-elevated: rgba(255, 255, 255, 0.14);
-  --glass-dock: rgba(9, 23, 34, 0.62);
-  --glass-modal: rgba(8, 20, 30, 0.88);
-  --rim-outer: rgba(255, 255, 255, 0.24);
-  --rim-specular: rgba(255, 255, 255, 0.46);
-  --rim-bottom: rgba(255, 255, 255, 0.08);
-  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --text-soft: rgba(242, 247, 255, 0.84);
+  --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --glass-card: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.045) 100%);
+  --glass-dock: rgba(10, 17, 32, 0.76);
+  --glass-modal: rgba(9, 15, 28, 0.94);
+  --rim-outer: rgba(255, 255, 255, 0.25);
+  --rim-specular: rgba(255, 255, 255, 0.52);
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.48);
+
+  /* Разноцветные градиенты для 10 разделов */
+  --grad-home: linear-gradient(135deg, #00f5d4 0%, #00bbf9 100%);
+  --grad-photos: linear-gradient(135deg, #ff6b6b 0%, #ff9f43 100%);
+  --grad-notices: linear-gradient(135deg, #feca57 0%, #ff6b81 100%);
+  --grad-contacts: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+  --grad-nearby: linear-gradient(135deg, #48dbfb 0%, #5f27cd 100%);
+  --grad-requests: linear-gradient(135deg, #a55eea 0%, #ff6b81 100%);
+  --grad-polls: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+  --grad-schedule: linear-gradient(135deg, #badc58 0%, #00d2d3 100%);
+  --grad-budget: linear-gradient(135deg, #ffd32a 0%, #ff793f 100%);
+  --grad-profile: linear-gradient(135deg, #54a0ff 0%, #00d2d3 100%);
+  --grad-rainbow: linear-gradient(90deg, #ff6b6b, #feca57, #1dd1a1, #48dbfb, #a55eea, #ff9ff3);
 }
 
 *, *::before, *::after {
@@ -41,7 +50,7 @@ body {
   flex-direction: column;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color: var(--text);
-  background: var(--bg-deep);
+  background: var(--bg-base);
   padding-top: env(safe-area-inset-top, 0px);
   -webkit-font-smoothing: antialiased;
 }
@@ -62,101 +71,116 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #48dbfb;
   outline-offset: 2px;
 }
 
-/* ЖИДКИЙ СВЕТОВОЙ ФОН С КАУСТИЧЕСКИМИ СФЕРАМИ */
-#liquidCanvas {
+/* ==========================================================================
+   РАЗНОЦВЕТНЫЙ ФОН AURORA LIQUID GLASS
+   ========================================================================== */
+#auroraBg {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
   background:
-    radial-gradient(circle at 16% 14%, #0f3a4d 0%, transparent 48%),
-    radial-gradient(circle at 86% 82%, #133b4a 0%, transparent 52%),
-    linear-gradient(152deg, #071924 0%, #051119 56%, #030a10 100%);
+    radial-gradient(circle at 12% 14%, rgba(0, 242, 254, 0.32) 0%, transparent 44%),
+    radial-gradient(circle at 86% 18%, rgba(255, 107, 107, 0.30) 0%, transparent 45%),
+    radial-gradient(circle at 80% 82%, rgba(165, 94, 234, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 20% 84%, rgba(29, 209, 161, 0.28) 0%, transparent 46%),
+    linear-gradient(155deg, #091224 0%, #060b16 55%, #040810 100%);
 }
 
-.caustic-orb {
+.aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(76px);
+  filter: blur(82px);
   pointer-events: none;
   will-change: transform;
-  animation: driftOrb 20s ease-in-out infinite alternate;
+  animation: auroraFloat 18s ease-in-out infinite alternate;
 }
 
-.orb-cyan {
-  width: min(54vw, 580px);
-  height: min(54vw, 580px);
+.blob-1 {
+  width: min(52vw, 560px);
+  height: min(52vw, 560px);
   top: -14%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.34), rgba(45, 212, 191, 0.12) 70%);
+  left: -8%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.4), rgba(0, 187, 249, 0.14) 70%);
 }
 
-.orb-amber {
+.blob-2 {
   width: min(46vw, 500px);
   height: min(46vw, 500px);
+  top: 6%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.38), rgba(254, 202, 87, 0.16) 70%);
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  width: min(48vw, 520px);
+  height: min(48vw, 520px);
   bottom: -16%;
-  right: -8%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.24), rgba(249, 115, 22, 0.08) 70%);
-  animation-delay: -7s;
+  right: 12%;
+  background: radial-gradient(circle, rgba(165, 94, 234, 0.42), rgba(255, 159, 243, 0.16) 70%);
+  animation-delay: -10s;
 }
 
-.orb-pearl {
-  width: min(38vw, 420px);
-  height: min(38vw, 420px);
-  top: 32%;
-  left: 46%;
-  background: radial-gradient(circle, rgba(186, 230, 253, 0.2), transparent 72%);
-  animation-delay: -13s;
+.blob-4 {
+  width: min(40vw, 440px);
+  height: min(40vw, 440px);
+  bottom: -12%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(29, 209, 161, 0.36), rgba(254, 202, 87, 0.14) 70%);
+  animation-delay: -14s;
 }
 
-@keyframes driftOrb {
+@keyframes auroraFloat {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(28px, -24px, 0) scale(1.07); }
+  50% { transform: translate3d(26px, -22px, 0) scale(1.07); }
   100% { transform: translate3d(-22px, 18px, 0) scale(0.95); }
 }
 
-/* ПРИМИТИВЫ LIQUID GLASS (ПРЕЛОМЛЕНИЕ + ЗЕРКАЛЬНАЯ КРОМКА) */
+/* МНОГОСЛОЙНЫЕ ЛИНЗЫ LIQUID GLASS */
 .lg-panel {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
-  backdrop-filter: blur(32px) saturate(185%);
-  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  background: var(--glass-surface);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
   border: 1px solid var(--rim-outer);
   box-shadow:
     inset 0 1px 0 var(--rim-specular),
-    inset 0 -1px 0 var(--rim-bottom),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
     var(--shadow-glass);
 }
 
 .lg-card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.045) 100%);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--glass-card);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 12px 32px rgba(0, 0, 0, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 .lg-pill {
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44);
 }
 
-/* ПЛАВАЮЩАЯ ШАПКА (ТОЛЬКО БРЕНД И ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ RU / EN / TR) */
+/* ==========================================================================
+   ВЕРХНЯЯ ШАПКА (ТОЛЬКО БРЕНД И ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ RU / EN / TR)
+   ========================================================================== */
 header {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 24px 8px;
+  padding: 12px 22px 6px;
   z-index: 6;
 }
 
@@ -168,26 +192,28 @@ header {
   border-radius: 18px;
   text-align: left;
   min-width: 0;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+  transition: transform 0.22s ease, background 0.2s ease;
 }
 
 .brand-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-1px);
 }
 
 .brand-emblem {
-  width: 36px;
-  height: 36px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
   flex: none;
   font-family: "Fraunces", Georgia, serif;
   font-size: 16px;
   font-weight: 400;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #060b16;
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 35%, #feca57 70%, #ff6b6b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 242, 254, 0.34);
 }
 
 .brand-title {
@@ -212,7 +238,7 @@ header {
   display: inline-flex;
   padding: 4px;
   border-radius: 16px;
-  gap: 2px;
+  gap: 3px;
   flex: none;
 }
 
@@ -220,77 +246,145 @@ header {
   padding: 6px 12px;
   border-radius: 12px;
   font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--text-soft);
-  transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
+  transition: background 0.22s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.22s ease;
 }
 
 .lang-seg button:hover {
-  color: var(--text);
+  color: #ffffff;
 }
 
 .lang-seg button.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 52%, #a55eea 100%);
+  color: #060b16;
+  box-shadow: 0 4px 16px rgba(72, 219, 251, 0.42);
 }
 
-/* ПЛАВАЮЩИЙ НИЖНИЙ ДОК (10 РАЗДЕЛОВ) */
+/* ==========================================================================
+   НИЖНЯЯ РАЗНОЦВЕТНАЯ ПАНЕЛЬ НАВИГАЦИИ + РАДУЖНЫЙ СКРОЛЛБАР (10 РАЗДЕЛОВ)
+   ========================================================================== */
 nav.liquid-dock {
   position: fixed;
-  z-index: 10;
+  z-index: 12;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   display: flex;
-  gap: 4px;
-  padding: 6px;
-  border-radius: 24px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px 9px;
+  border-radius: 26px;
   background: var(--glass-dock);
-  backdrop-filter: blur(36px) saturate(200%);
-  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  backdrop-filter: blur(36px) saturate(210%);
+  -webkit-backdrop-filter: blur(36px) saturate(210%);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 20px 48px rgba(0, 0, 0, 0.52);
-  max-width: calc(100vw - 20px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 20px 50px rgba(0, 0, 0, 0.58);
+  max-width: calc(100vw - 18px);
   overflow-x: auto;
-  scrollbar-width: none;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #48dbfb rgba(255, 255, 255, 0.12);
 }
 
 nav.liquid-dock::-webkit-scrollbar {
-  display: none;
+  height: 5px;
+}
+
+nav.liquid-dock::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  margin: 0 18px;
+}
+
+nav.liquid-dock::-webkit-scrollbar-thumb {
+  background: var(--grad-rainbow);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+nav.liquid-dock::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.15);
 }
 
 .dock-tab {
-  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
   border-radius: 17px;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
-  color: var(--text-soft);
-  transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, transform 0.15s ease;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease, color 0.2s ease, box-shadow 0.24s ease;
 }
 
+.dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 8px currentColor;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dock-tab[data-v="home"] .dock-dot { background: #00f5d4; color: #00f5d4; }
+.dock-tab[data-v="photos"] .dock-dot { background: #ff6b6b; color: #ff6b6b; }
+.dock-tab[data-v="notices"] .dock-dot { background: #feca57; color: #feca57; }
+.dock-tab[data-v="contacts"] .dock-dot { background: #1dd1a1; color: #1dd1a1; }
+.dock-tab[data-v="nearby"] .dock-dot { background: #48dbfb; color: #48dbfb; }
+.dock-tab[data-v="requests"] .dock-dot { background: #a55eea; color: #a55eea; }
+.dock-tab[data-v="polls"] .dock-dot { background: #ff9ff3; color: #ff9ff3; }
+.dock-tab[data-v="schedule"] .dock-dot { background: #badc58; color: #badc58; }
+.dock-tab[data-v="budget"] .dock-dot { background: #ffd32a; color: #ffd32a; }
+.dock-tab[data-v="profile"] .dock-dot { background: #54a0ff; color: #54a0ff; }
+
 .dock-tab:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .dock-tab.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  color: #060b16;
+  border-color: rgba(255, 255, 255, 0.65);
+  font-weight: 700;
 }
 
-/* ОСНОВНАЯ СЦЕНА 100DVH БЕЗ ПРОКРУТКИ СТРАНИЦЫ */
+.dock-tab.on .dock-dot {
+  background: #060b16;
+  color: #060b16;
+  box-shadow: none;
+}
+
+.dock-tab[data-v="home"].on { background: var(--grad-home); box-shadow: 0 6px 20px rgba(0, 245, 212, 0.42); }
+.dock-tab[data-v="photos"].on { background: var(--grad-photos); box-shadow: 0 6px 20px rgba(255, 107, 107, 0.42); }
+.dock-tab[data-v="notices"].on { background: var(--grad-notices); box-shadow: 0 6px 20px rgba(254, 202, 87, 0.42); }
+.dock-tab[data-v="contacts"].on { background: var(--grad-contacts); box-shadow: 0 6px 20px rgba(29, 209, 161, 0.42); }
+.dock-tab[data-v="nearby"].on { background: var(--grad-nearby); color: #ffffff; box-shadow: 0 6px 20px rgba(72, 219, 251, 0.42); }
+.dock-tab[data-v="nearby"].on .dock-dot { background: #ffffff; }
+.dock-tab[data-v="requests"].on { background: var(--grad-requests); color: #ffffff; box-shadow: 0 6px 20px rgba(165, 94, 234, 0.44); }
+.dock-tab[data-v="requests"].on .dock-dot { background: #ffffff; }
+.dock-tab[data-v="polls"].on { background: var(--grad-polls); box-shadow: 0 6px 20px rgba(255, 159, 243, 0.42); }
+.dock-tab[data-v="schedule"].on { background: var(--grad-schedule); box-shadow: 0 6px 20px rgba(186, 220, 88, 0.42); }
+.dock-tab[data-v="budget"].on { background: var(--grad-budget); box-shadow: 0 6px 20px rgba(255, 211, 42, 0.42); }
+.dock-tab[data-v="profile"].on { background: var(--grad-profile); box-shadow: 0 6px 20px rgba(84, 160, 255, 0.42); }
+
+/* ==========================================================================
+   РАБОЧАЯ ОБЛАСТЬ 100DVH (С ПЛАВНОЙ ПРОКРУТКОЙ ВНУТРИ КОМПАКТНЫХ ЭКРАНОВ)
+   ========================================================================== */
 main {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  padding: 8px 24px calc(90px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 22px calc(94px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   touch-action: pan-y;
@@ -302,8 +396,8 @@ main {
   min-height: 0;
   overflow: hidden;
   opacity: 0;
-  transform: translateY(10px) scale(0.992);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(10px) scale(0.99);
+  transition: opacity 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .view.on {
@@ -316,12 +410,14 @@ main {
 }
 
 /* ==========================================================================
-   1. ГЛАВНАЯ — АСИММЕТРИЧНАЯ BENTO-КОМПОЗИЦИЯ LIQUID GLASS
+   1. ГЛАВНАЯ — ЕСТЕСТВЕННЫЕ ПРОПОРЦИИ ФОТОГРАФИИ ДОМА И 3 МИНИ-ПРЕВЬЮ
    ========================================================================== */
 #home {
-  grid-template-columns: 1.06fr 0.94fr;
-  gap: 28px;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 26px;
   align-items: center;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .hero-left {
@@ -329,7 +425,7 @@ main {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: 0;
+  min-width: 0;
 }
 
 .status-pill {
@@ -339,33 +435,34 @@ main {
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(165, 94, 234, 0.22));
+  border: 1px solid rgba(72, 219, 251, 0.44);
 }
 
-.pulse-dot {
-  width: 8px;
-  height: 8px;
+.rainbow-dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 12px #34d399;
+  background: var(--grad-rainbow);
+  box-shadow: 0 0 12px #00f2fe;
 }
 
 h1 {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 300;
-  font-size: clamp(28px, min(4.9vw, 6vh), 62px);
-  line-height: 1.05;
+  font-size: clamp(26px, min(4.6vw, 5.4vh), 58px);
+  line-height: 1.06;
   letter-spacing: -0.025em;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .hero-desc {
   color: var(--text-soft);
-  font-size: clamp(13.5px, 1.95vh, 16.5px);
-  line-height: 1.56;
-  margin: 0 0 18px;
+  font-size: clamp(13.5px, 1.85vh, 16px);
+  line-height: 1.52;
+  margin: 0 0 16px;
   max-width: 550px;
 }
 
@@ -375,24 +472,38 @@ h1 {
   gap: 10px;
   width: 100%;
   max-width: 540px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .metric-tile {
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 18px;
   text-align: left;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.22s ease, border-color 0.2s ease;
 }
 
 .metric-tile:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.metric-tile.m-cyan {
+  background: linear-gradient(155deg, rgba(0, 242, 254, 0.22), rgba(0, 187, 249, 0.08));
+  border: 1px solid rgba(0, 242, 254, 0.42);
+}
+
+.metric-tile.m-coral {
+  background: linear-gradient(155deg, rgba(255, 107, 107, 0.22), rgba(254, 202, 87, 0.08));
+  border: 1px solid rgba(255, 159, 67, 0.42);
+}
+
+.metric-tile.m-violet {
+  background: linear-gradient(155deg, rgba(165, 94, 234, 0.24), rgba(255, 159, 243, 0.08));
+  border: 1px solid rgba(255, 159, 243, 0.42);
 }
 
 .metric-val {
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(17px, 2.3vh, 22px);
+  font-size: clamp(17px, 2.2vh, 22px);
   font-weight: 400;
   display: block;
 }
@@ -407,56 +518,64 @@ h1 {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
 .btn-primary {
   padding: 10px 18px;
   border-radius: 15px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 50%, #ff9ff3 100%);
+  color: #060b16;
+  font-weight: 700;
   font-size: 13px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  transition: transform 0.18s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 24px rgba(72, 219, 251, 0.36);
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  opacity: 0.94;
+  filter: brightness(1.06);
 }
 
 .btn-glass {
   padding: 10px 16px;
   border-radius: 15px;
   font-size: 13px;
-  font-weight: 500;
-  transition: transform 0.18s ease, background 0.2s ease;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .btn-glass:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
 }
 
-/* АРХИТЕКТУРНАЯ ЛИНЗА С ФОТО ФАСАДА */
+/* ПРАВАЯ / НИЖНЯЯ АРХИТЕКТУРНАЯ ЛИНЗА С ФИКСИРОВАННЫМИ ПРОПОРЦИЯМИ БЕЗ СПЛЮЩИВАНИЯ */
+.hero-right {
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .hero-lens {
   position: relative;
-  height: 100%;
-  max-height: min(520px, 100%);
   width: 100%;
-  max-width: 570px;
-  justify-self: end;
-  border-radius: 32px;
+  aspect-ratio: 16 / 11;
+  min-height: 240px;
+  border-radius: 28px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 28px 68px rgba(0, 0, 0, 0.48);
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
 }
 
 .hero-lens-img {
@@ -465,8 +584,9 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s ease;
 }
 
 .hero-lens:hover .hero-lens-img {
@@ -477,7 +597,7 @@ h1 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 15, 24, 0.28) 0%, rgba(5, 15, 24, 0.08) 44%, rgba(5, 15, 24, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(6, 11, 22, 0.3) 0%, rgba(6, 11, 22, 0.04) 45%, rgba(6, 11, 22, 0.84) 100%);
 }
 
 .hero-lens-inner {
@@ -487,7 +607,7 @@ h1 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px;
+  padding: 15px;
 }
 
 .lens-top-bar {
@@ -503,75 +623,88 @@ h1 {
   font-size: 11.5px;
   font-weight: 600;
   color: #ffffff;
-  background: rgba(8, 22, 34, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-}
-
-.lens-bottom-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  background: rgba(10, 17, 32, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
 }
 
 .lens-caption-card {
-  padding: 15px 18px;
-  border-radius: 22px;
-  background: rgba(8, 22, 34, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  padding: 14px 17px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(16, 26, 48, 0.72), rgba(32, 18, 48, 0.64));
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44);
 }
 
 .lens-caption-card h2 {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(18px, 2.4vh, 24px);
+  font-size: clamp(18px, 2.3vh, 24px);
   margin: 0 0 4px;
 }
 
 .lens-caption-card span {
   display: block;
   font-size: 12px;
-  color: rgba(235, 246, 255, 0.84);
+  color: rgba(244, 248, 255, 0.88);
 }
 
+/* 3 МИНИ-ПРЕВЬЮ С ЕСТЕСТВЕННЫМИ ПРОПОРЦИЯМИ 16/10 И ДОСТАТОЧНОЙ ВЫСОТОЙ */
 .lens-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .lens-thumb {
   position: relative;
-  height: 58px;
-  border-radius: 15px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 70px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   padding: 0;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background: #0a1120;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  transition: transform 0.22s ease, border-color 0.2s ease;
 }
 
-.lens-thumb:hover {
-  transform: translateY(-2px);
-  border-color: #ffffff;
-}
+.lens-thumb:nth-child(1):hover { border-color: #00f5d4; transform: translateY(-2px); }
+.lens-thumb:nth-child(2):hover { border-color: #feca57; transform: translateY(-2px); }
+.lens-thumb:nth-child(3):hover { border-color: #ff9ff3; transform: translateY(-2px); }
 
 .lens-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+  transition: transform 0.45s ease;
+}
+
+.lens-thumb:hover img {
+  transform: scale(1.05);
+}
+
+.lens-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(6, 11, 22, 0.82) 100%);
+  pointer-events: none;
 }
 
 .lens-thumb span {
   position: absolute;
-  left: 7px;
-  right: 7px;
-  bottom: 5px;
-  font-size: 10.5px;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  z-index: 2;
+  font-size: 11px;
   font-weight: 600;
   color: #ffffff;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
@@ -581,7 +714,9 @@ h1 {
   text-align: left;
 }
 
-/* ОБЩИЕ ОБЁРТКИ ЭКРАНОВ */
+/* ==========================================================================
+   ОБЩИЕ ЭКРАНЫ РАЗДЕЛОВ
+   ========================================================================== */
 .stack-view {
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -608,7 +743,7 @@ h1 {
   min-height: 0;
   overflow-y: auto;
   border-radius: 28px;
-  padding: 18px 20px 24px;
+  padding: 18px 20px 26px;
 }
 
 .filter-bar {
@@ -620,57 +755,60 @@ h1 {
 .flt-btn {
   padding: 6px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-soft);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .flt-btn:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .flt-btn.on {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 55%, #a55eea 100%);
+  color: #060b16;
   border-color: transparent;
-  font-weight: 600;
 }
 
 /* ==========================================================================
-   2. ГАЛЕРЕЯ ВСЕХ 13 ФОТОГРАФИЙ
+   2. ГАЛЕРЕЯ ВСЕХ 13 ФОТОГРАФИЙ (ЧЁТКИЕ ПРОПОРЦИИ 4 / 3, БЕЗ СПЛЮЩИВАНИЯ)
    ========================================================================== */
 .photos-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: start;
 }
 
 .photo-card {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   padding: 0;
   display: block;
   text-align: left;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  background: #0a1120;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.22s ease, border-color 0.2s ease;
 }
 
-.photo-card:hover {
-  transform: translateY(-3px);
-  border-color: #ffffff;
-}
+.photo-card:nth-child(4n+1):hover { border-color: #00f5d4; transform: translateY(-3px); }
+.photo-card:nth-child(4n+2):hover { border-color: #ff6b6b; transform: translateY(-3px); }
+.photo-card:nth-child(4n+3):hover { border-color: #feca57; transform: translateY(-3px); }
+.photo-card:nth-child(4n+4):hover { border-color: #a55eea; transform: translateY(-3px); }
 
 .photo-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform 0.5s ease;
 }
@@ -683,7 +821,7 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 46%, rgba(4, 12, 20, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 46%, rgba(6, 11, 22, 0.84) 100%);
   pointer-events: none;
 }
 
@@ -702,28 +840,27 @@ h1 {
 .photo-cap span {
   padding: 5px 10px;
   border-radius: 11px;
-  background: rgba(8, 22, 34, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 17, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25;
 }
 
 .photo-num {
   padding: 4px 8px;
   border-radius: 9px;
-  background: rgba(8, 22, 34, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: var(--text-soft);
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.28), rgba(165, 94, 234, 0.28));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
   font-size: 10.5px;
+  font-weight: 600;
   flex: none;
 }
 
-/* ==========================================================================
-   3, 6, 7, 8, 9. КАРТОЧКИ СПИСКОВ
-   ========================================================================== */
+/* РАЗНОЦВЕТНЫЕ СПИСКИ И БЕЙДЖИ */
 .glass-row {
   padding: 15px 17px;
   border-radius: 20px;
@@ -747,17 +884,17 @@ h1 {
 .glass-badge {
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 700;
   font-size: 11px;
 }
 
-.glass-badge.solid {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: transparent;
-}
+.glass-badge.c-cyan { background: linear-gradient(135deg, rgba(0, 245, 212, 0.28), rgba(72, 219, 251, 0.22)); border-color: #00f5d4; }
+.glass-badge.c-amber { background: linear-gradient(135deg, rgba(254, 202, 87, 0.3), rgba(255, 159, 67, 0.22)); border-color: #feca57; }
+.glass-badge.c-coral { background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 159, 243, 0.22)); border-color: #ff6b6b; }
+.glass-badge.c-violet { background: linear-gradient(135deg, rgba(165, 94, 234, 0.32), rgba(84, 160, 255, 0.24)); border-color: #a55eea; }
+.glass-badge.c-emerald { background: linear-gradient(135deg, rgba(29, 209, 161, 0.3), rgba(186, 220, 88, 0.22)); border-color: #1dd1a1; }
 
 .glass-row h3 {
   margin: 0 0 6px;
@@ -773,15 +910,22 @@ h1 {
   white-space: pre-line;
 }
 
-.notice-att-img {
+.notice-att-wrap {
   margin-top: 10px;
-  max-width: 100%;
-  max-height: 210px;
+  width: min(340px, 100%);
+  aspect-ratio: 4 / 3;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  display: block;
-  object-fit: cover;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   cursor: pointer;
+}
+
+.notice-att-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .notice-att-file {
@@ -791,15 +935,13 @@ h1 {
   gap: 6px;
   padding: 6px 11px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.09);
   font-size: 12px;
   text-decoration: none;
 }
 
-/* ==========================================================================
-   4. КОНТАКТЫ
-   ========================================================================== */
+/* 4. КОНТАКТЫ */
 .contacts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -815,13 +957,22 @@ h1 {
   gap: 12px;
 }
 
+.contact-card:nth-child(1) { border-color: rgba(0, 245, 212, 0.42); }
+.contact-card:nth-child(2) { border-color: rgba(254, 202, 87, 0.42); }
+.contact-card:nth-child(3) { border-color: rgba(165, 94, 234, 0.44); }
+.contact-card:nth-child(4) { border-color: rgba(255, 107, 107, 0.48); }
+
 .contact-role {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 700;
-  color: #7dd3fc;
 }
+
+.contact-card:nth-child(1) .contact-role { color: #00f5d4; }
+.contact-card:nth-child(2) .contact-role { color: #feca57; }
+.contact-card:nth-child(3) .contact-role { color: #c58aff; }
+.contact-card:nth-child(4) .contact-role { color: #ff6b6b; }
 
 .contact-name {
   font-size: 15.5px;
@@ -844,10 +995,10 @@ h1 {
 .mini-btn {
   padding: 7px 13px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.08);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -855,14 +1006,12 @@ h1 {
 }
 
 .mini-btn:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 100%);
+  color: #060b16;
   border-color: transparent;
 }
 
-/* ==========================================================================
-   5. КАРТА БЛИЖАЙШИХ МЕСТ
-   ========================================================================== */
+/* 5. КАРТА БЛИЖАЙШИХ МЕСТ */
 .nearby-split {
   display: grid;
   grid-template-columns: 1.12fr 0.98fr;
@@ -886,7 +1035,7 @@ h1 {
   min-height: 180px;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(72, 219, 251, 0.36);
 }
 
 .gmap-frame-wrap iframe {
@@ -937,15 +1086,13 @@ h1 {
   line-height: 1.45;
 }
 
-/* ==========================================================================
-   7. ОПРОСЫ
-   ========================================================================== */
+/* 7. ОПРОСЫ */
 .poll-opt {
   width: 100%;
   text-align: left;
   padding: 11px 13px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.06);
   margin-top: 8px;
   display: flex;
@@ -955,12 +1102,12 @@ h1 {
 }
 
 .poll-opt:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .poll-opt.voted {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
+  border-color: #ff9ff3;
+  background: linear-gradient(135deg, rgba(165, 94, 234, 0.22), rgba(255, 159, 243, 0.16));
 }
 
 .poll-opt-head {
@@ -972,7 +1119,7 @@ h1 {
 }
 
 .poll-bar {
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
@@ -981,14 +1128,12 @@ h1 {
 .poll-bar i {
   display: block;
   height: 100%;
-  background: #ffffff;
+  background: var(--grad-rainbow);
   border-radius: 999px;
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.35s ease;
 }
 
-/* ==========================================================================
-   9. СБОРЫ И СМЕТА
-   ========================================================================== */
+/* 9. СБОРЫ И СМЕТА */
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1000,6 +1145,10 @@ h1 {
   padding: 14px 16px;
   border-radius: 18px;
 }
+
+.kpi-card:nth-child(1) { border-color: rgba(255, 211, 42, 0.44); background: linear-gradient(155deg, rgba(255, 211, 42, 0.18), rgba(255, 121, 63, 0.06)); }
+.kpi-card:nth-child(2) { border-color: rgba(29, 209, 161, 0.44); background: linear-gradient(155deg, rgba(29, 209, 161, 0.18), rgba(0, 245, 212, 0.06)); }
+.kpi-card:nth-child(3) { border-color: rgba(84, 160, 255, 0.44); background: linear-gradient(155deg, rgba(84, 160, 255, 0.18), rgba(165, 94, 234, 0.06)); }
 
 .kpi-lbl {
   font-size: 11px;
@@ -1014,9 +1163,7 @@ h1 {
   margin-top: 4px;
 }
 
-/* ==========================================================================
-   10. ПРОФИЛЬ
-   ========================================================================== */
+/* 10. ПРОФИЛЬ */
 #profile {
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
@@ -1056,6 +1203,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border-color: rgba(84, 160, 255, 0.36);
 }
 
 .auth-tabs {
@@ -1088,13 +1236,13 @@ h1 {
   width: 100%;
   padding: 10px 12px;
   border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
   font-size: 14px;
 }
 
 .input-ctl::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.48);
 }
 
 .input-ctl[readonly] {
@@ -1106,14 +1254,14 @@ h1 {
   position: fixed;
   z-index: 40;
   left: 50%;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   padding: 10px 18px;
   border-radius: 15px;
-  background: rgba(8, 22, 34, 0.92);
+  background: rgba(10, 17, 32, 0.94);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(72, 219, 251, 0.5);
   color: #ffffff;
   font-size: 13px;
   opacity: 0;
@@ -1127,7 +1275,9 @@ h1 {
   opacity: 1;
 }
 
-/* МОДАЛЬНЫЕ ОКНА И ПОЛНОЭКРАННЫЙ ЛАЙТБОКС */
+/* ==========================================================================
+   ПОЛНОЭКРАННЫЙ ЛАЙТБОКС БЕЗ ОБРЕЗАНИЯ И СПЛЮЩИВАНИЯ (OBJECT-FIT: CONTAIN)
+   ========================================================================== */
 .modal-bg {
   position: fixed;
   inset: 0;
@@ -1135,8 +1285,8 @@ h1 {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  background: rgba(4, 11, 18, 0.8);
+  padding: 14px;
+  background: rgba(4, 8, 16, 0.86);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
   opacity: 0;
@@ -1149,14 +1299,14 @@ h1 {
 }
 
 .modal-card {
-  width: min(860px, 100%);
-  max-height: 90dvh;
+  width: min(940px, 100%);
+  max-height: 92dvh;
   overflow-y: auto;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   background: var(--glass-modal);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44), 0 28px 70px rgba(0, 0, 0, 0.6);
-  padding: 20px 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44), 0 28px 70px rgba(0, 0, 0, 0.65);
+  padding: 18px 20px;
 }
 
 .modal-head {
@@ -1170,7 +1320,7 @@ h1 {
 .modal-head h3 {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: 21px;
+  font-size: 20px;
   margin: 0;
 }
 
@@ -1185,11 +1335,12 @@ h1 {
 .lb-stage {
   position: relative;
   width: 100%;
-  height: min(62dvh, 520px);
+  min-height: 240px;
+  max-height: 74dvh;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: #040b12;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: #040810;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1197,8 +1348,10 @@ h1 {
 }
 
 .lb-stage img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 74dvh;
   object-fit: contain;
   display: block;
 }
@@ -1210,8 +1363,8 @@ h1 {
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(8, 22, 34, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(10, 17, 32, 0.78);
   backdrop-filter: blur(12px);
   color: #ffffff;
   font-size: 18px;
@@ -1220,8 +1373,8 @@ h1 {
 }
 
 .lb-nav-btn:hover {
-  background: #ffffff;
-  color: #071924;
+  background: linear-gradient(135deg, #00f2fe 0%, #48dbfb 100%);
+  color: #060b16;
 }
 
 .lb-prev { left: 12px; }
@@ -1236,14 +1389,10 @@ h1 {
   flex-wrap: wrap;
 }
 
-/* АДАПТИВ */
-@media (max-width: 960px) {
-  .photos-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 860px) {
+/* ==========================================================================
+   АДАПТИВ ДЛЯ IPAD И СМАРТФОНОВ (СОХРАНЯЕТ ЕСТЕСТВЕННЫЕ ПРОПОРЦИИ ФОТО)
+   ========================================================================== */
+@media (max-width: 900px) {
   header {
     padding: 12px 14px 6px;
   }
@@ -1251,7 +1400,7 @@ h1 {
     display: none;
   }
   main {
-    padding: 6px 14px calc(84px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 14px calc(88px + env(safe-area-inset-bottom, 0px));
   }
   .dock-tab {
     padding: 8px 11px;
@@ -1259,31 +1408,26 @@ h1 {
   }
   #home {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 12px;
-    align-items: stretch;
+    align-items: start;
+    gap: 16px;
+    padding-bottom: 14px;
   }
-  .hero-metrics {
-    margin-bottom: 12px;
-    gap: 7px;
-  }
-  .metric-tile {
-    padding: 9px 10px;
-  }
-  .hero-lens {
+  .hero-right {
     max-width: none;
     justify-self: stretch;
+  }
+  .hero-lens {
+    aspect-ratio: 16 / 10;
+    min-height: 220px;
     border-radius: 24px;
   }
-  .hero-lens-inner {
-    padding: 12px;
-  }
   .lens-thumb {
-    height: 46px;
+    aspect-ratio: 16 / 10;
+    min-height: 68px;
   }
   .photos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
   }
   .contacts-grid,
   .nearby-split,
@@ -1307,6 +1451,19 @@ h1 {
   }
 }
 
+@media (max-width: 480px) {
+  .photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .lens-thumbs {
+    gap: 7px;
+  }
+  .lens-thumb {
+    min-height: 58px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
@@ -1316,10 +1473,11 @@ h1 {
 </style>
 </head>
 <body>
-<div id="liquidCanvas" aria-hidden="true">
-  <div class="caustic-orb orb-cyan"></div>
-  <div class="caustic-orb orb-amber"></div>
-  <div class="caustic-orb orb-pearl"></div>
+<div id="auroraBg" aria-hidden="true">
+  <div class="aurora-blob blob-1"></div>
+  <div class="aurora-blob blob-2"></div>
+  <div class="aurora-blob blob-3"></div>
+  <div class="aurora-blob blob-4"></div>
 </div>
 
 <header>
@@ -1343,7 +1501,7 @@ h1 {
   <section class="view on vis" id="home" aria-labelledby="homeTitle">
     <div class="hero-left">
       <div class="status-pill lg-pill">
-        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="rainbow-dot" aria-hidden="true"></span>
         <span id="statusBadge">Fortuna Park Sitesi • Газипаша</span>
       </div>
 
@@ -1351,15 +1509,15 @@ h1 {
       <p class="hero-desc" id="homeDesc">Жилой комплекс в Газипаше, Анталья. Ухоженный двор с бассейном, беседка, детская и спортивная площадки, спортзал, сауна, лифт и стоянка.</p>
 
       <div class="hero-metrics">
-        <button type="button" class="metric-tile lg-card" id="metricPhotosBtn">
+        <button type="button" class="metric-tile m-cyan lg-card" id="metricPhotosBtn">
           <span class="metric-val">13</span>
           <span class="metric-lbl" id="metricPhotosLbl">Фото комплекса</span>
         </button>
-        <button type="button" class="metric-tile lg-card" id="metricSchedBtn">
+        <button type="button" class="metric-tile m-coral lg-card" id="metricSchedBtn">
           <span class="metric-val">08–22</span>
           <span class="metric-lbl" id="metricSchedLbl">Бассейн и сауна</span>
         </button>
-        <button type="button" class="metric-tile lg-card" id="metricBudgetBtn">
+        <button type="button" class="metric-tile m-violet lg-card" id="metricBudgetBtn">
           <span class="metric-val">1 250 ₺</span>
           <span class="metric-lbl" id="metricBudgetLbl">Айдат в месяц</span>
         </button>
@@ -1372,36 +1530,36 @@ h1 {
       </div>
     </div>
 
-    <div class="hero-lens">
-      <img class="hero-lens-img" src="https://i.ibb.co/5Xqr83Cp/IMG-6197.jpg" alt="Fortuna Park Sitesi">
-      <div class="hero-lens-vignette" aria-hidden="true"></div>
-      <div class="hero-lens-inner">
-        <div class="lens-top-bar">
-          <span class="lens-chip" id="lensTopLeft">Gazipaşa • Antalya</span>
-          <span class="lens-chip" id="lensTopRight">36.2684° N, 32.3092° E</span>
-        </div>
+    <div class="hero-right">
+      <div class="hero-lens" id="heroMainPhotoCard">
+        <img class="hero-lens-img" src="https://i.ibb.co/5Xqr83Cp/IMG-6197.jpg" alt="Fortuna Park Sitesi">
+        <div class="hero-lens-vignette" aria-hidden="true"></div>
+        <div class="hero-lens-inner">
+          <div class="lens-top-bar">
+            <span class="lens-chip" id="lensTopLeft">Gazipaşa • Antalya</span>
+            <span class="lens-chip" id="lensTopRight">36.2684° N, 32.3092° E</span>
+          </div>
 
-        <div class="lens-bottom-stack">
           <div class="lens-caption-card">
             <h2 id="lensHeading">Резиденция у моря и гор</h2>
             <span id="lensAmenities">Бассейн • Беседка • Детская площадка • Спортзал • Сауна • Лифт</span>
           </div>
-
-          <div class="lens-thumbs">
-            <button type="button" class="lens-thumb" data-open-photo="1">
-              <img src="https://i.ibb.co/Mk3gzLky/IMG-6196.jpg" alt="Бассейн">
-              <span data-i18n="thumbPool">Бассейн</span>
-            </button>
-            <button type="button" class="lens-thumb" data-open-photo="7">
-              <img src="https://i.ibb.co/k6KYBgNS/IMG-6208.jpg" alt="Беседка">
-              <span data-i18n="thumbGazebo">Беседка</span>
-            </button>
-            <button type="button" class="lens-thumb" data-open-photo="2">
-              <img src="https://i.ibb.co/ht2scd5/IMG-6202.jpg" alt="Холл">
-              <span data-i18n="thumbHall">Холл</span>
-            </button>
-          </div>
         </div>
+      </div>
+
+      <div class="lens-thumbs">
+        <button type="button" class="lens-thumb" data-open-photo="2">
+          <img src="https://i.ibb.co/Mk3gzLky/IMG-6196.jpg" alt="Бассейн">
+          <span data-i18n="thumbPool">Бассейн</span>
+        </button>
+        <button type="button" class="lens-thumb" data-open-photo="9">
+          <img src="https://i.ibb.co/k6KYBgNS/IMG-6208.jpg" alt="Беседка">
+          <span data-i18n="thumbGazebo">Беседка</span>
+        </button>
+        <button type="button" class="lens-thumb" data-open-photo="5">
+          <img src="https://i.ibb.co/ht2scd5/IMG-6202.jpg" alt="Холл">
+          <span data-i18n="thumbHall">Холл</span>
+        </button>
       </div>
     </div>
   </section>
@@ -1610,18 +1768,18 @@ h1 {
   </section>
 </main>
 
-<!-- НИЖНИЙ ДОК (10 РАЗДЕЛОВ) -->
-<nav class="liquid-dock" aria-label="Разделы">
-  <button type="button" class="dock-tab on" data-v="home" id="navHome">Главная</button>
-  <button type="button" class="dock-tab" data-v="photos" id="navPhotos">Фото</button>
-  <button type="button" class="dock-tab" data-v="notices" id="navNotices">Объявления</button>
-  <button type="button" class="dock-tab" data-v="contacts" id="navContacts">Контакты</button>
-  <button type="button" class="dock-tab" data-v="nearby" id="navNearby">Карта</button>
-  <button type="button" class="dock-tab" data-v="requests" id="navRequests">Заявки</button>
-  <button type="button" class="dock-tab" data-v="polls" id="navPolls">Опросы</button>
-  <button type="button" class="dock-tab" data-v="schedule" id="navSchedule">Расписание</button>
-  <button type="button" class="dock-tab" data-v="budget" id="navBudget">Сборы и смета</button>
-  <button type="button" class="dock-tab" data-v="profile" id="navProfile">Профиль</button>
+<!-- НИЖНИЙ ДОК (10 РАЗНОЦВЕТНЫХ РАЗДЕЛОВ + РАДУЖНЫЙ СКРОЛЛБАР) -->
+<nav class="liquid-dock" id="bottomDock" aria-label="Разделы">
+  <button type="button" class="dock-tab on" data-v="home"><span class="dock-dot"></span><span id="navHome">Главная</span></button>
+  <button type="button" class="dock-tab" data-v="photos"><span class="dock-dot"></span><span id="navPhotos">Фото</span></button>
+  <button type="button" class="dock-tab" data-v="notices"><span class="dock-dot"></span><span id="navNotices">Объявления</span></button>
+  <button type="button" class="dock-tab" data-v="contacts"><span class="dock-dot"></span><span id="navContacts">Контакты</span></button>
+  <button type="button" class="dock-tab" data-v="nearby"><span class="dock-dot"></span><span id="navNearby">Карта</span></button>
+  <button type="button" class="dock-tab" data-v="requests"><span class="dock-dot"></span><span id="navRequests">Заявки</span></button>
+  <button type="button" class="dock-tab" data-v="polls"><span class="dock-dot"></span><span id="navPolls">Опросы</span></button>
+  <button type="button" class="dock-tab" data-v="schedule"><span class="dock-dot"></span><span id="navSchedule">Расписание</span></button>
+  <button type="button" class="dock-tab" data-v="budget"><span class="dock-dot"></span><span id="navBudget">Сборы и смета</span></button>
+  <button type="button" class="dock-tab" data-v="profile"><span class="dock-dot"></span><span id="navProfile">Профиль</span></button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1665,9 +1823,9 @@ h1 {
       <div class="field-col">
         <label for="nCat" id="lblNoticeCat">Раздел</label>
         <select class="input-ctl" id="nCat">
-          <option value="service" id="optService" style="color:#071924">Сервис</option>
-          <option value="board" id="optBoard" style="color:#071924">Правление</option>
-          <option value="life" id="optLife" style="color:#071924">Жизнь ЖК</option>
+          <option value="service" id="optService" style="color:#060b16">Сервис</option>
+          <option value="board" id="optBoard" style="color:#060b16">Правление</option>
+          <option value="life" id="optLife" style="color:#060b16">Жизнь ЖК</option>
         </select>
       </div>
       <div class="field-col">
@@ -1702,9 +1860,9 @@ h1 {
       <div class="field-col">
         <label for="rCat" id="lblReqCat">Категория</label>
         <select class="input-ctl" id="rCat">
-          <option value="repair" id="optReqRepair" style="color:#071924">Ремонт</option>
-          <option value="access" id="optReqAccess" style="color:#071924">Доступ</option>
-          <option value="grounds" id="optReqGrounds" style="color:#071924">Территория</option>
+          <option value="repair" id="optReqRepair" style="color:#060b16">Ремонт</option>
+          <option value="access" id="optReqAccess" style="color:#060b16">Доступ</option>
+          <option value="grounds" id="optReqGrounds" style="color:#060b16">Территория</option>
         </select>
       </div>
       <div class="field-col">
@@ -1733,30 +1891,30 @@ h1 {
   };
 
   var KEYS = {
-    lang: "fp_vision_lang_v1",
-    notices: "fp_vision_notices_v1",
-    requests: "fp_vision_requests_v1",
-    votes: "fp_vision_votes_v1",
-    profile: "fp_vision_profile_v1",
-    auth: "fp_vision_auth_v1"
+    lang: "fp_aurora_lang_v2",
+    notices: "fp_aurora_notices_v2",
+    requests: "fp_aurora_requests_v2",
+    votes: "fp_aurora_votes_v2",
+    profile: "fp_aurora_profile_v2",
+    auth: "fp_aurora_auth_v2"
   };
 
   var VIEWS = ["home", "photos", "notices", "contacts", "nearby", "requests", "polls", "schedule", "budget", "profile"];
 
   /* ВСЕ 13 РЕАЛЬНЫХ ФОТОГРАФИЙ FORTUNA PARK */
   var PHOTOS = [
-    { cat: "territory", url: "https://i.ibb.co/5Xqr83Cp/IMG-6197.jpg", title: { ru: "Дом", en: "Residence Building", tr: "Site Binası" } },
+    { cat: "interior", url: "https://i.ibb.co/xqqWp6Dg/IMG-6194.jpg", title: { ru: "Лифт", en: "Elevator", tr: "Asansör" } },
+    { cat: "territory", url: "https://i.ibb.co/ycjpGcgg/IMG-6195.jpg", title: { ru: "Парковка для велосипедов", en: "Bicycle Parking", tr: "Bisiklet Park Yeri" } },
     { cat: "territory", url: "https://i.ibb.co/Mk3gzLky/IMG-6196.jpg", title: { ru: "Бассейн", en: "Swimming Pool", tr: "Yüzme Havuzu" } },
+    { cat: "territory", url: "https://i.ibb.co/5Xqr83Cp/IMG-6197.jpg", title: { ru: "Дом", en: "Residence Building", tr: "Site Binası" } },
+    { cat: "interior", url: "https://i.ibb.co/zV7xZN8s/IMG-6199.jpg", title: { ru: "Спортзал", en: "Fitness Gym", tr: "Spor Salonu" } },
     { cat: "interior", url: "https://i.ibb.co/ht2scd5/IMG-6202.jpg", title: { ru: "Холл", en: "Lobby Hall", tr: "Lobi Holü" } },
     { cat: "interior", url: "https://i.ibb.co/1G2wb32Z/IMG-6203.jpg", title: { ru: "Подъезд", en: "Entrance", tr: "Bina Girişi" } },
-    { cat: "interior", url: "https://i.ibb.co/xqqWp6Dg/IMG-6194.jpg", title: { ru: "Лифт", en: "Elevator", tr: "Asansör" } },
-    { cat: "interior", url: "https://i.ibb.co/zV7xZN8s/IMG-6199.jpg", title: { ru: "Спортзал", en: "Fitness Gym", tr: "Spor Salonu" } },
-    { cat: "interior", url: "https://i.ibb.co/v4S8z59g/IMG-6224.jpg", title: { ru: "Сауна", en: "Sauna", tr: "Sauna" } },
-    { cat: "territory", url: "https://i.ibb.co/k6KYBgNS/IMG-6208.jpg", title: { ru: "Беседка", en: "Garden Gazebo", tr: "Kamelya" } },
-    { cat: "territory", url: "https://i.ibb.co/mCPhgTw1/IMG-6209.jpg", title: { ru: "Детская площадка", en: "Children's Playground", tr: "Çocuk Oyun Alanı" } },
     { cat: "territory", url: "https://i.ibb.co/Xx0ddGJd/IMG-6205.jpg", title: { ru: "Спортплощадка", en: "Outdoor Sports Court", tr: "Açık Spor Sahası" } },
     { cat: "territory", url: "https://i.ibb.co/chwC1MHS/IMG-6206.jpg", title: { ru: "Стоянка", en: "Car Parking", tr: "Otopark" } },
-    { cat: "territory", url: "https://i.ibb.co/ycjpGcgg/IMG-6195.jpg", title: { ru: "Парковка для велосипедов", en: "Bicycle Parking", tr: "Bisiklet Park Yeri" } },
+    { cat: "territory", url: "https://i.ibb.co/k6KYBgNS/IMG-6208.jpg", title: { ru: "Беседка", en: "Garden Gazebo", tr: "Kamelya" } },
+    { cat: "territory", url: "https://i.ibb.co/mCPhgTw1/IMG-6209.jpg", title: { ru: "Детская площадка", en: "Children's Playground", tr: "Çocuk Oyun Alanı" } },
+    { cat: "interior", url: "https://i.ibb.co/v4S8z59g/IMG-6224.jpg", title: { ru: "Сауна", en: "Sauna", tr: "Sauna" } },
     { cat: "interior", url: "https://i.ibb.co/ycZH24qS/IMG-6223.jpg", title: { ru: "Доска объявлений и информации", en: "Notice & Information Board", tr: "Duyuru ve Bilgi Panosu" } }
   ];
 
@@ -2419,7 +2577,6 @@ h1 {
     return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=15&output=embed";
   }
 
-  /* ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ */
   function goView(v) {
     if (VIEWS.indexOf(v) === -1) v = "home";
     activeView = v;
@@ -2453,6 +2610,13 @@ h1 {
     btn.addEventListener("click", function () { goView(btn.dataset.v); });
   });
 
+  var dockEl = $("#bottomDock");
+  dockEl.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      dockEl.scrollLeft += e.deltaY;
+    }
+  }, { passive: true });
+
   $("#brandBtn").addEventListener("click", function () { goView("home"); });
   $("#metricPhotosBtn").addEventListener("click", function () { goView("photos"); });
   $("#metricSchedBtn").addEventListener("click", function () { goView("schedule"); });
@@ -2460,6 +2624,7 @@ h1 {
   $("#homeGoPhotosBtn").addEventListener("click", function () { goView("photos"); });
   $("#homeGoNoticesBtn").addEventListener("click", function () { goView("notices"); });
   $("#homeGoRequestsBtn").addEventListener("click", function () { goView("requests"); });
+  $("#heroMainPhotoCard").addEventListener("click", function () { openLightbox(3); });
 
   /* СВАЙПЫ ВЛЕВО / ВПРАВО МЕЖДУ 10 РАЗДЕЛАМИ */
   (function initSwipe() {
@@ -2600,6 +2765,12 @@ h1 {
     return tr("nFltAll");
   }
 
+  function noticeColorClass(cat) {
+    if (cat === "service") return "c-cyan";
+    if (cat === "board") return "c-amber";
+    return "c-coral";
+  }
+
   function renderNotices() {
     var box = $("#noticesList");
     var list = getNotices().filter(function (item) {
@@ -2625,7 +2796,7 @@ h1 {
       top.className = "row-top";
 
       var badge = document.createElement("span");
-      badge.className = "glass-badge";
+      badge.className = "glass-badge " + noticeColorClass(item.cat);
       badge.textContent = badgeText(item.cat);
 
       var dt = document.createElement("span");
@@ -2646,16 +2817,19 @@ h1 {
 
       if (item.attachment && item.attachment.dataUrl) {
         if (item.attachment.isImage) {
+          var wrap = document.createElement("div");
+          wrap.className = "notice-att-wrap";
           var img = document.createElement("img");
           img.className = "notice-att-img";
           img.src = item.attachment.dataUrl;
           img.alt = item.attachment.name || "Photo";
-          img.addEventListener("click", function () {
+          wrap.appendChild(img);
+          wrap.addEventListener("click", function () {
             if (typeof item.attachment.photoIdx === "number") {
               openLightbox(item.attachment.photoIdx);
             }
           });
-          card.appendChild(img);
+          card.appendChild(wrap);
         } else {
           var link = document.createElement("a");
           link.className = "notice-att-file";
@@ -2901,11 +3075,11 @@ h1 {
       leftTags.style.flexWrap = "wrap";
 
       var catB = document.createElement("span");
-      catB.className = "glass-badge";
+      catB.className = "glass-badge c-violet";
       catB.textContent = reqCatLabel(r.cat);
 
       var stB = document.createElement("span");
-      stB.className = "glass-badge" + (r.status === "done" ? " solid" : "");
+      stB.className = "glass-badge " + (r.status === "done" ? "c-emerald" : (r.status === "work" ? "c-amber" : "c-coral"));
       stB.textContent = reqStatusLabel(r.status);
 
       leftTags.appendChild(catB);
@@ -3012,6 +3186,7 @@ h1 {
       var dt = document.createElement("span");
       dt.textContent = poll.date;
       var cnt = document.createElement("span");
+      cnt.className = "glass-badge c-coral";
       cnt.textContent = total + " " + tr("votesCount");
       top.appendChild(dt);
       top.appendChild(cnt);
@@ -3088,7 +3263,7 @@ h1 {
       left.appendChild(meta);
 
       var badge = document.createElement("span");
-      badge.className = "glass-badge";
+      badge.className = "glass-badge " + (s.cat === "recreation" ? "c-emerald" : (s.cat === "waste" ? "c-amber" : "c-cyan"));
       badge.style.whiteSpace = "nowrap";
       badge.textContent = loc(s.time);
 
@@ -3113,7 +3288,7 @@ h1 {
     var box = $("#budgetList");
     box.innerHTML = "";
 
-    BUDGET_DATA.forEach(function (item) {
+    BUDGET_DATA.forEach(function (item, idx) {
       var row = document.createElement("div");
       row.className = "place-card lg-card";
 
@@ -3129,8 +3304,9 @@ h1 {
       left.appendChild(title);
       left.appendChild(meta);
 
+      var colors = ["c-amber", "c-cyan", "c-violet", "c-emerald"];
       var amt = document.createElement("span");
-      amt.className = "glass-badge solid";
+      amt.className = "glass-badge " + colors[idx % colors.length];
       amt.style.whiteSpace = "nowrap";
       amt.textContent = item.amount;
 
