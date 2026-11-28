@@ -8,18 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ==========================================================================
-   DESIGN TOKENS & SINGLE-SCREEN VIEWPORT LOCK
-   ========================================================================== */
 :root {
-  --ink: #0b2427;
-  --sand: #f1e8d8;
-  --muted: #b8c4bd;
-  --coral: #ff7a59;
-  --glass: rgba(241, 232, 216, 0.12);
-  --glass-soft: rgba(241, 232, 216, 0.08);
-  --glass-dark: rgba(11, 36, 39, 0.56);
-  --line: rgba(241, 232, 216, 0.26);
+  --ink: #241914;
+  --sand: #fbf5ea;
+  --muted: #e6d7c3;
+  --white: #ffffff;
+  --glass: rgba(255, 248, 238, 0.13);
+  --glass-soft: rgba(255, 248, 238, 0.08);
+  --glass-dark: rgba(36, 25, 20, 0.56);
+  --line: rgba(255, 248, 238, 0.28);
 }
 
 *, *::before, *::after {
@@ -37,15 +34,15 @@ body {
   display: flex;
   flex-direction: column;
   font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  color: var(--sand);
+  color: var(--white);
   background: var(--ink);
   padding-top: env(safe-area-inset-top, 0px);
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, textarea, select {
+button, input, textarea, select, a {
   font: inherit;
-  color: inherit;
+  color: var(--white);
 }
 
 button {
@@ -59,33 +56,30 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--white);
   outline-offset: 2px;
 }
 
-/* ==========================================================================
-   ATMOSPHERIC BACKDROP (#bg) & DAY/EVENING STATE
-   ========================================================================== */
 #bg {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  transition: background 0.5s ease, filter 0.5s ease;
+  transition: background 0.5s ease;
 }
 
 #bg.eve {
   background:
-    radial-gradient(circle at 18% 16%, rgba(255, 122, 89, 0.26), transparent 45%),
-    radial-gradient(circle at 82% 80%, rgba(36, 134, 126, 0.24), transparent 50%),
-    linear-gradient(155deg, #0d2a2e 0%, #081c21 55%, #051216 100%);
+    radial-gradient(circle at 18% 16%, rgba(235, 152, 92, 0.28), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(196, 118, 74, 0.22), transparent 52%),
+    linear-gradient(155deg, #322119 0%, #221611 56%, #170f0c 100%);
 }
 
 #bg.day {
   background:
-    radial-gradient(circle at 20% 14%, rgba(255, 216, 156, 0.36), transparent 48%),
-    radial-gradient(circle at 82% 80%, rgba(62, 168, 158, 0.3), transparent 52%),
-    linear-gradient(155deg, #1b565c 0%, #103a3f 55%, #092428 100%);
+    radial-gradient(circle at 22% 14%, rgba(255, 224, 174, 0.42), transparent 48%),
+    radial-gradient(circle at 82% 82%, rgba(224, 158, 102, 0.28), transparent 52%),
+    linear-gradient(155deg, #6e4a34 0%, #4b3223 56%, #312016 100%);
 }
 
 #bg::after {
@@ -97,23 +91,20 @@ a:focus-visible {
 }
 
 #bg.eve::after {
-  background: linear-gradient(180deg, rgba(5, 20, 28, 0.45), rgba(7, 26, 30, 0.78));
+  background: linear-gradient(180deg, rgba(24, 15, 11, 0.35), rgba(16, 10, 7, 0.68));
 }
 
 #bg.day::after {
-  background: linear-gradient(180deg, rgba(16, 74, 78, 0.18), rgba(9, 44, 48, 0.42));
+  background: linear-gradient(180deg, rgba(96, 63, 42, 0.16), rgba(46, 29, 19, 0.38));
 }
 
-/* ==========================================================================
-   HEADER & BOTTOM NAVIGATION
-   ========================================================================== */
 header {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 22px 4px;
+  padding: 14px 22px 8px;
   z-index: 5;
 }
 
@@ -125,6 +116,7 @@ header {
   border-radius: 14px;
   text-align: left;
   min-width: 0;
+  color: var(--white);
 }
 
 .brand-mark {
@@ -136,7 +128,8 @@ header {
   flex: none;
   font-family: "Fraunces", Georgia, serif;
   font-size: 16px;
-  background: linear-gradient(135deg, rgba(255, 122, 89, 0.3), rgba(241, 232, 216, 0.14));
+  color: var(--white);
+  background: linear-gradient(135deg, rgba(255, 248, 238, 0.24), rgba(255, 248, 238, 0.08));
   border: 1px solid var(--line);
 }
 
@@ -147,6 +140,7 @@ header b {
   letter-spacing: -0.01em;
   line-height: 1.1;
   display: block;
+  color: var(--white);
 }
 
 .brand-sub {
@@ -170,7 +164,7 @@ header b {
 }
 
 .seg button {
-  color: var(--muted);
+  color: var(--white);
   padding: 7px 15px;
   border-radius: 10px;
   font-size: 13px;
@@ -178,7 +172,7 @@ header b {
 }
 
 .seg button.on {
-  background: var(--coral);
+  background: var(--white);
   color: var(--ink);
   font-weight: 600;
 }
@@ -200,10 +194,10 @@ nav.bottom-nav {
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: rgba(241, 232, 216, 0.14);
+  background: rgba(36, 25, 20, 0.56);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
   max-width: calc(100vw - 20px);
   overflow-x: auto;
   scrollbar-width: none;
@@ -214,7 +208,7 @@ nav.bottom-nav::-webkit-scrollbar {
 }
 
 .tab {
-  color: var(--muted);
+  color: var(--white);
   padding: 10px 16px;
   border-radius: 16px;
   font-size: 14px;
@@ -223,21 +217,19 @@ nav.bottom-nav::-webkit-scrollbar {
 }
 
 .tab.on {
-  background: var(--sand);
+  background: var(--white);
   color: var(--ink);
   font-weight: 600;
 }
 
-/* ==========================================================================
-   MAIN SINGLE-SCREEN SHELL & 6 SECTIONS
-   ========================================================================== */
 main {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  padding: 8px 22px 80px;
+  padding: 10px 22px calc(92px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
+  touch-action: pan-y;
 }
 
 .view {
@@ -251,7 +243,6 @@ main {
   display: grid;
 }
 
-/* 1. ГЛАВНАЯ */
 #home {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 36px;
@@ -265,6 +256,7 @@ h1 {
   line-height: 1.06;
   letter-spacing: -0.025em;
   margin: 0 0 18px;
+  color: var(--white);
 }
 
 #home p {
@@ -287,6 +279,7 @@ h1 {
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--glass);
+  color: var(--white);
   backdrop-filter: blur(14px);
   font-size: 13px;
   font-weight: 500;
@@ -294,35 +287,34 @@ h1 {
 }
 
 .pill-btn:hover {
-  background: rgba(241, 232, 216, 0.2);
-  border-color: var(--coral);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--white);
 }
 
 #arch {
   position: relative;
   height: 100%;
-  max-height: min(540px, 100%);
+  max-height: min(520px, 100%);
   width: 100%;
   max-width: 560px;
   justify-self: end;
   border-radius: 34px;
   overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
-  transition: background 0.45s ease, filter 0.45s ease;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+  transition: background 0.45s ease;
 }
 
 #arch.eve {
   background:
-    radial-gradient(circle at 75% 18%, rgba(255, 134, 92, 0.34), transparent 52%),
-    linear-gradient(160deg, #164045 0%, #0b2427 65%, #061316 100%);
+    radial-gradient(circle at 75% 18%, rgba(235, 152, 92, 0.32), transparent 52%),
+    linear-gradient(160deg, #4b3223 0%, #2c1d15 65%, #1a110c 100%);
 }
 
 #arch.day {
   background:
-    radial-gradient(circle at 72% 18%, rgba(255, 224, 168, 0.46), transparent 55%),
-    linear-gradient(160deg, #276e74 0%, #134045 68%, #0a2428 100%);
-  filter: brightness(1.06);
+    radial-gradient(circle at 72% 18%, rgba(255, 226, 178, 0.46), transparent 55%),
+    linear-gradient(160deg, #875c40 0%, #563927 68%, #342217 100%);
 }
 
 .arch-inner {
@@ -345,17 +337,18 @@ h1 {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
-  background: rgba(11, 36, 39, 0.62);
+  color: var(--white);
+  background: rgba(36, 25, 20, 0.58);
   border: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
 
 .arch-card {
   margin: auto 0;
-  padding: 20px;
+  padding: 22px;
   border-radius: 24px;
-  background: rgba(11, 36, 39, 0.48);
-  border: 1px solid rgba(241, 232, 216, 0.2);
+  background: rgba(36, 25, 20, 0.48);
+  border: 1px solid rgba(255, 248, 238, 0.22);
   backdrop-filter: blur(12px);
 }
 
@@ -363,7 +356,8 @@ h1 {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
   font-size: clamp(20px, 2.8vh, 28px);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  color: var(--white);
 }
 
 .arch-card span {
@@ -372,33 +366,6 @@ h1 {
   color: var(--muted);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: rgba(11, 36, 39, 0.62);
-  backdrop-filter: blur(14px);
-}
-
-.chip {
-  padding: 5px 11px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-  background: rgba(241, 232, 216, 0.12);
-  border: 1px solid rgba(241, 232, 216, 0.18);
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.chip:hover {
-  background: rgba(255, 122, 89, 0.22);
-  border-color: var(--coral);
-}
-
-/* 2. ФОТО */
 #photos {
   gap: 12px;
   grid-template-columns: repeat(12, 1fr);
@@ -415,22 +382,24 @@ h1 {
   text-align: left;
   display: flex;
   align-items: flex-end;
+  color: var(--white);
   background:
-    radial-gradient(circle at 82% 16%, rgba(255, 122, 89, 0.24), transparent 55%),
-    linear-gradient(150deg, rgba(241, 232, 216, 0.15), rgba(11, 36, 39, 0.76));
+    radial-gradient(circle at 82% 16%, rgba(235, 152, 92, 0.24), transparent 55%),
+    linear-gradient(150deg, rgba(255, 248, 238, 0.16), rgba(36, 25, 20, 0.76));
   backdrop-filter: blur(14px);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .ph:hover {
   transform: translateY(-2px);
-  border-color: var(--coral);
+  border-color: var(--white);
 }
 
 .ph span {
   padding: 7px 13px;
   border-radius: 12px;
-  background: rgba(11, 36, 39, 0.72);
+  color: var(--white);
+  background: rgba(36, 25, 20, 0.68);
   border: 1px solid var(--line);
   backdrop-filter: blur(10px);
   font-size: clamp(12px, 1.8vh, 15px);
@@ -440,14 +409,13 @@ h1 {
 .h { grid-column: span 3; }
 .t { grid-column: span 4; }
 
-/* SHARED INNER SCROLL PANELS & CONTROLS */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   flex: none;
 }
 
@@ -456,6 +424,7 @@ h1 {
   font-weight: 400;
   font-size: clamp(22px, 3vh, 32px);
   margin: 0;
+  color: var(--white);
 }
 
 .panel-scroll {
@@ -467,16 +436,25 @@ h1 {
   background: var(--glass-dark);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  padding: 18px 20px;
+  padding: 18px 20px 24px;
 }
 
 .btn-accent {
   padding: 9px 15px;
   border-radius: 13px;
-  background: var(--coral);
+  background: var(--white);
   color: var(--ink);
   font-weight: 600;
   font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.btn-accent:hover {
+  opacity: 0.9;
 }
 
 .filter-bar {
@@ -490,19 +468,18 @@ h1 {
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--glass);
-  color: var(--muted);
+  color: var(--white);
   font-size: 12px;
   font-weight: 500;
 }
 
 .flt-btn.on {
-  background: var(--coral);
+  background: var(--white);
   color: var(--ink);
-  border-color: var(--coral);
+  border-color: var(--white);
   font-weight: 600;
 }
 
-/* 3. ОБЪЯВЛЕНИЯ */
 #notices {
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -532,8 +509,9 @@ h1 {
 .notice-badge {
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 122, 89, 0.2);
-  border: 1px solid rgba(255, 122, 89, 0.42);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--line);
   font-weight: 600;
   font-size: 11px;
 }
@@ -542,6 +520,7 @@ h1 {
   margin: 0 0 6px;
   font-size: 15px;
   font-weight: 600;
+  color: var(--white);
 }
 
 .notice-row p {
@@ -552,7 +531,6 @@ h1 {
   white-space: pre-line;
 }
 
-/* 4. КОНТАКТЫ */
 #contacts {
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -578,7 +556,7 @@ h1 {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--coral);
+  color: var(--white);
   font-weight: 600;
 }
 
@@ -586,6 +564,7 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   margin: 3px 0;
+  color: var(--white);
 }
 
 .contact-info {
@@ -605,6 +584,7 @@ h1 {
   border-radius: 11px;
   border: 1px solid var(--line);
   background: var(--glass-soft);
+  color: var(--white);
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
@@ -614,12 +594,11 @@ h1 {
 }
 
 .mini-btn:hover {
-  background: var(--coral);
+  background: var(--white);
   color: var(--ink);
-  border-color: var(--coral);
+  border-color: var(--white);
 }
 
-/* 5. КАРТА БЛИЖАЙШИХ МЕСТ */
 #nearby {
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -637,7 +616,7 @@ h1 {
   border-radius: 24px;
   background: var(--glass-dark);
   backdrop-filter: blur(20px);
-  padding: 16px;
+  padding: 16px 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -648,11 +627,11 @@ h1 {
 
 .map-radar {
   flex: 1;
-  min-height: 170px;
+  min-height: 165px;
   border-radius: 20px;
-  border: 1px solid rgba(241, 232, 216, 0.2);
+  border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 50% 50%, rgba(255, 122, 89, 0.24) 0%, rgba(16, 68, 72, 0.35) 50%, rgba(6, 22, 26, 0.86) 100%);
+    radial-gradient(circle at 50% 50%, rgba(235, 152, 92, 0.24) 0%, rgba(86, 57, 39, 0.36) 52%, rgba(24, 15, 11, 0.88) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -664,7 +643,7 @@ h1 {
 .pin-badge {
   padding: 8px 14px;
   border-radius: 999px;
-  background: var(--sand);
+  background: var(--white);
   color: var(--ink);
   font-weight: 600;
   font-size: 12px;
@@ -682,7 +661,7 @@ h1 {
   border-radius: 24px;
   background: var(--glass-dark);
   backdrop-filter: blur(20px);
-  padding: 16px;
+  padding: 16px 18px 22px;
   overflow-y: auto;
   min-height: 0;
 }
@@ -707,14 +686,15 @@ h1 {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 2px;
+  color: var(--white);
 }
 
 .place-meta {
   font-size: 12px;
   color: var(--muted);
+  line-height: 1.45;
 }
 
-/* 6. ПРОФИЛЬ (SINGLE PROFILE CARD — NO RIGHT QUICK-LINKS BOX) */
 #profile {
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
@@ -729,7 +709,7 @@ h1 {
   background: var(--glass-dark);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  padding: 22px 24px;
+  padding: 20px 22px 26px;
   overflow-y: auto;
   min-height: 0;
   display: flex;
@@ -739,9 +719,10 @@ h1 {
 
 .profile-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .profile-top h2 {
@@ -749,6 +730,29 @@ h1 {
   font-weight: 400;
   font-size: clamp(22px, 3vh, 30px);
   margin: 0;
+  color: var(--white);
+}
+
+.auth-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--glass-soft);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.auth-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .field-col {
@@ -770,13 +774,18 @@ h1 {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(6, 21, 24, 0.65);
+  background: rgba(24, 15, 11, 0.58);
+  color: var(--white);
   font-size: 14px;
 }
 
+.input-ctl::placeholder {
+  color: rgba(255, 248, 238, 0.52);
+}
+
 .input-ctl[readonly] {
-  background: rgba(241, 232, 216, 0.06);
-  opacity: 0.88;
+  background: rgba(255, 248, 238, 0.06);
+  opacity: 0.92;
 }
 
 .docs-drawer-box {
@@ -804,6 +813,7 @@ h1 {
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--glass);
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -816,19 +826,17 @@ h1 {
   font-size: 11px;
 }
 
-/* ==========================================================================
-   TOAST & MODALS
-   ========================================================================== */
 #toast {
   position: fixed;
   z-index: 30;
   left: 50%;
-  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   padding: 11px 18px;
   border-radius: 14px;
-  background: rgba(11, 36, 39, 0.94);
+  background: rgba(36, 25, 20, 0.94);
   border: 1px solid var(--line);
+  color: var(--white);
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
@@ -849,7 +857,7 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(5, 16, 20, 0.8);
+  background: rgba(16, 10, 7, 0.8);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -864,7 +872,8 @@ h1 {
   overflow-y: auto;
   border-radius: 26px;
   border: 1px solid var(--line);
-  background: rgba(11, 36, 39, 0.95);
+  background: rgba(36, 25, 20, 0.96);
+  color: var(--white);
   padding: 22px 24px;
 }
 
@@ -881,6 +890,7 @@ h1 {
   font-weight: 400;
   font-size: 22px;
   margin: 0;
+  color: var(--white);
 }
 
 .btn-close {
@@ -888,6 +898,7 @@ h1 {
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--glass);
+  color: var(--white);
   font-size: 13px;
 }
 
@@ -902,22 +913,19 @@ h1 {
   flex-direction: column;
   justify-content: flex-end;
   background:
-    radial-gradient(circle at 78% 18%, rgba(255, 122, 89, 0.34), transparent 55%),
-    linear-gradient(155deg, #1a4b50 0%, #0b2427 65%, #051215 100%);
+    radial-gradient(circle at 78% 18%, rgba(235, 152, 92, 0.34), transparent 55%),
+    linear-gradient(155deg, #563927 0%, #2c1d15 65%, #180f0a 100%);
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (MOBILE & TABLET)
-   ========================================================================== */
 @media (max-width: 860px) {
   header {
-    padding: 12px 14px 4px;
+    padding: 12px 14px 6px;
   }
   .brand-sub {
     display: none;
   }
   main {
-    padding: 8px 14px 74px;
+    padding: 10px 14px calc(86px + env(safe-area-inset-bottom, 0px));
   }
   .tab {
     padding: 9px 12px;
@@ -930,7 +938,7 @@ h1 {
   #home {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 12px;
+    gap: 14px;
     align-items: stretch;
   }
   #arch {
@@ -958,6 +966,7 @@ h1 {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    padding-bottom: 12px;
   }
   .map-card,
   .places-panel {
@@ -965,7 +974,10 @@ h1 {
     flex: none;
   }
   .profile-single-card {
-    padding: 16px;
+    padding: 16px 16px 24px;
+  }
+  .auth-row-2 {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -979,7 +991,6 @@ h1 {
 <body>
 <div id="bg" class="eve" aria-hidden="true"></div>
 
-<!-- Top Header: Brand + RU/EN/TR Switcher -->
 <header>
   <button type="button" class="brand-btn" id="brandBtn">
     <span class="brand-mark" aria-hidden="true">FP</span>
@@ -996,8 +1007,7 @@ h1 {
   </div>
 </header>
 
-<!-- Single-Screen Main Container (6 Sections) -->
-<main>
+<main id="swipeMain">
   <!-- 1. ГЛАВНАЯ -->
   <section class="view on" id="home" aria-labelledby="homeTitle">
     <div>
@@ -1008,8 +1018,6 @@ h1 {
           <button type="button" data-mood="day" id="btnDay">День</button>
           <button type="button" data-mood="eve" class="on" id="btnEve">Вечер</button>
         </div>
-        <button type="button" class="pill-btn" id="btnHomePhotos">Фото</button>
-        <button type="button" class="pill-btn" id="btnHomeMap">Карта</button>
       </div>
     </div>
 
@@ -1023,12 +1031,7 @@ h1 {
           <h2 id="archHeading">Тёплый сад и бассейн</h2>
           <span id="archAmenities">Бассейн • Детская площадка • Спортзал • Сауна • Лифт</span>
         </div>
-        <div class="chips">
-          <button type="button" class="chip" data-go="photos" id="chipPool">Бассейн</button>
-          <button type="button" class="chip" data-go="notices" id="chipNotices">Объявления</button>
-          <button type="button" class="chip" data-go="nearby" id="chipNearby">Рядом</button>
-          <button type="button" class="chip" data-go="contacts" id="chipContacts">Контакты</button>
-        </div>
+        <div></div>
       </div>
     </div>
   </section>
@@ -1074,7 +1077,6 @@ h1 {
   <section class="view" id="contacts" aria-labelledby="contactsTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="contactsTitle">Контакты</h2>
-      <button type="button" class="pill-btn" id="contactsToMapBtn">Карта рядом</button>
     </div>
     <div class="panel-scroll">
       <div class="contacts-grid" id="contactsList"></div>
@@ -1101,7 +1103,7 @@ h1 {
           <div class="pin-badge" id="pinAddress">Fortuna Park Sitesi • Газипаша</div>
           <div class="pin-sub" id="pinCoords">Газипаша, Анталья • 36.2684° N, 32.3092° E</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-            <a class="btn-accent" id="gmapsLink" href="https://www.google.com/maps/search/?api=1&query=36.2684,32.3092" target="_blank" rel="noopener" style="text-decoration:none">Google Maps</a>
+            <a class="btn-accent" id="gmapsLink" href="https://www.google.com/maps/search/?api=1&query=36.2684,32.3092" target="_blank" rel="noopener">Google Maps</a>
             <a class="mini-btn" id="osmLink" href="https://www.openstreetmap.org/?mlat=36.2684&mlon=32.3092#map=15/36.2684/32.3092" target="_blank" rel="noopener">OpenStreetMap</a>
           </div>
         </div>
@@ -1112,14 +1114,52 @@ h1 {
     </div>
   </section>
 
-  <!-- 6. ПРОФИЛЬ (SINGLE CARD + PRESERVED DOCS SUBSECTIONS) -->
+  <!-- 6. ПРОФИЛЬ (АВТОРИЗАЦИЯ И ВОССТАНОВЛЕНИЕ ПАРОЛЯ ПО ТЕЛЕФОНУ + ДОКУМЕНТЫ) -->
   <section class="view" id="profile" aria-label="Профиль">
     <div class="profile-single-card">
       <div class="profile-top">
         <h2 id="profileHeading">Профиль</h2>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="pill-btn" id="toggleDocsBtn">Документы</button>
           <button type="button" class="pill-btn" id="editProfileBtn">Изменить</button>
+        </div>
+      </div>
+
+      <div class="auth-box" id="phoneAuthBox">
+        <div class="auth-tabs" id="authModeTabs">
+          <button type="button" class="flt-btn on" data-authmode="login" id="tabAuthLogin">Вход по телефону</button>
+          <button type="button" class="flt-btn" data-authmode="register" id="tabAuthReg">Регистрация</button>
+          <button type="button" class="flt-btn" data-authmode="reset" id="tabAuthReset">Восстановить пароль</button>
+        </div>
+
+        <div id="authStatusLine" class="place-meta">Статус: не подтверждён • Supabase</div>
+
+        <div class="auth-row-2">
+          <div class="field-col">
+            <label for="authPhone" id="lblAuthPhone">Номер телефона</label>
+            <input class="input-ctl" id="authPhone" type="tel" placeholder="+90 532 000 00 00">
+          </div>
+          <div class="field-col" id="authPassCol">
+            <label for="authPass" id="lblAuthPass">Пароль</label>
+            <input class="input-ctl" id="authPass" type="password" placeholder="••••••••">
+          </div>
+        </div>
+
+        <div class="auth-row-2" id="authOtpRow">
+          <div class="field-col">
+            <label for="authOtp" id="lblAuthOtp">Код подтверждения из SMS</label>
+            <input class="input-ctl" id="authOtp" type="text" inputmode="numeric" maxlength="6" placeholder="123456">
+          </div>
+          <div class="field-col" id="authNewPassCol" style="display:none">
+            <label for="authNewPass" id="lblAuthNewPass">Новый пароль</label>
+            <input class="input-ctl" id="authNewPass" type="password" placeholder="Новый пароль">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn-accent" id="sendSmsCodeBtn">Отправить код</button>
+          <button type="button" class="pill-btn" id="verifySmsCodeBtn">Подтвердить код</button>
+          <button type="button" class="pill-btn" id="signOutPhoneBtn" style="display:none">Выйти</button>
         </div>
       </div>
 
@@ -1150,7 +1190,6 @@ h1 {
   </section>
 </main>
 
-<!-- Bottom Navigation: 6 Sections -->
 <nav class="bottom-nav" aria-label="Разделы">
   <button type="button" class="tab on" data-v="home" id="navHome">Главная</button>
   <button type="button" class="tab" data-v="photos" id="navPhotos">Фото</button>
@@ -1162,7 +1201,6 @@ h1 {
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- Lightbox Modal -->
 <div class="modal-bg" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
   <div class="modal-card">
     <div class="modal-head">
@@ -1170,13 +1208,12 @@ h1 {
       <button type="button" class="btn-close" id="lbCloseBtn">Закрыть</button>
     </div>
     <div class="lb-stage">
-      <div style="font-size:18px;font-weight:600" id="lbModalCaption"></div>
+      <div style="font-size:18px;font-weight:600;color:#ffffff" id="lbModalCaption"></div>
       <div style="font-size:13px;color:var(--muted);margin-top:4px" id="lbModalSub"></div>
     </div>
   </div>
 </div>
 
-<!-- Add Notice Modal -->
 <div class="modal-bg" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
   <div class="modal-card" style="max-width:500px">
     <div class="modal-head">
@@ -1212,12 +1249,21 @@ h1 {
 (function () {
   "use strict";
 
+  /* Подставьте URL и anon key вашего проекта Supabase */
+  var SUPABASE_CONFIG = {
+    url: "",
+    anonKey: ""
+  };
+
   var KEYS = {
     lang: "fp_gazipasa_lang_v1",
     mood: "fp_gazipasa_mood_v1",
     notices: "fp_gazipasa_notices_v1",
-    profile: "fp_gazipasa_profile_v1"
+    profile: "fp_gazipasa_profile_v1",
+    auth: "fp_gazipasa_phone_auth_v1"
   };
+
+  var VIEWS = ["home", "photos", "notices", "contacts", "nearby", "profile"];
 
   var I18N = {
     ru: {
@@ -1233,18 +1279,12 @@ h1 {
       homeDesc: "Fortuna Park Sitesi — жилой комплекс в Газипаше, Анталья. Уютный двор с бассейном, детская площадка, спортзал, сауна и лифт.",
       btnDay: "День",
       btnEve: "Вечер",
-      btnHomePhotos: "Фото",
-      btnHomeMap: "Карта",
       archBadge: "Fortuna Park Sitesi • Газипаша",
       archMoodDay: "День",
       archMoodEve: "Вечер",
       archHeadingDay: "Солнечный сад и двор",
       archHeadingEve: "Тёплый сад и бассейн",
       archAmenities: "Бассейн • Детская площадка • Спортзал • Сауна • Лифт",
-      chipPool: "Бассейн",
-      chipNotices: "Объявления",
-      chipNearby: "Рядом",
-      chipContacts: "Контакты",
       phCourtyard: "Двор: бассейн, беседка, детская площадка",
       phLounge: "Лаундж в холле",
       phWood: "Дерево и мягкие кресла",
@@ -1268,7 +1308,6 @@ h1 {
       noticeSaved: "Объявление сохранено",
       noNotices: "Объявлений в этом разделе нет.",
       contactsTitle: "Контакты",
-      contactsToMapBtn: "Карта рядом",
       call: "Позвонить",
       copy: "Копировать",
       copied: "Скопировано",
@@ -1291,7 +1330,25 @@ h1 {
       lblPhone: "Телефон / Email",
       profileSaved: "Профиль сохранён",
       docsBtn: "Документы",
-      docNotReady: "Файл пока не загружен"
+      docNotReady: "Файл пока не загружен",
+      tabAuthLogin: "Вход по телефону",
+      tabAuthReg: "Регистрация",
+      tabAuthReset: "Восстановить пароль",
+      lblAuthPhone: "Номер телефона",
+      lblAuthPass: "Пароль",
+      lblAuthOtp: "Код подтверждения из SMS",
+      lblAuthNewPass: "Новый пароль",
+      sendSmsCodeBtn: "Отправить код",
+      verifySmsCodeBtn: "Подтвердить код",
+      signOutPhoneBtn: "Выйти",
+      authGuest: "Статус: не подтверждён • Supabase",
+      authVerified: "Подтверждён: ",
+      enterPhoneToast: "Введите номер телефона",
+      codeSentToast: "Код подтверждения отправлен на номер",
+      enterCodeToast: "Введите 6-значный код из SMS",
+      phoneConfirmedToast: "Номер телефона подтверждён",
+      passUpdatedToast: "Пароль обновлён",
+      signedOutToast: "Выход выполнен"
     },
     en: {
       pageTitle: "Fortuna Park — Residence Portal",
@@ -1306,18 +1363,12 @@ h1 {
       homeDesc: "Fortuna Park Sitesi is a residential complex in Gazipaşa, Antalya with a pool courtyard, playground, gym, sauna, and lift.",
       btnDay: "Day",
       btnEve: "Evening",
-      btnHomePhotos: "Photos",
-      btnHomeMap: "Map",
       archBadge: "Fortuna Park Sitesi • Gazipaşa",
       archMoodDay: "Day",
       archMoodEve: "Evening",
       archHeadingDay: "Sunlit garden & courtyard",
       archHeadingEve: "Warm garden & pool",
       archAmenities: "Pool • Playground • Gym • Sauna • Lift",
-      chipPool: "Pool",
-      chipNotices: "Notices",
-      chipNearby: "Nearby",
-      chipContacts: "Contacts",
       phCourtyard: "Courtyard: pool, gazebo, playground",
       phLounge: "Lobby lounge",
       phWood: "Timber & soft armchairs",
@@ -1341,7 +1392,6 @@ h1 {
       noticeSaved: "Notice saved",
       noNotices: "No notices in this category.",
       contactsTitle: "Contacts",
-      contactsToMapBtn: "Nearby map",
       call: "Call",
       copy: "Copy",
       copied: "Copied",
@@ -1364,7 +1414,25 @@ h1 {
       lblPhone: "Phone / Email",
       profileSaved: "Profile saved",
       docsBtn: "Documents",
-      docNotReady: "File not uploaded yet"
+      docNotReady: "File not uploaded yet",
+      tabAuthLogin: "Phone sign-in",
+      tabAuthReg: "Sign up",
+      tabAuthReset: "Reset password",
+      lblAuthPhone: "Phone number",
+      lblAuthPass: "Password",
+      lblAuthOtp: "SMS verification code",
+      lblAuthNewPass: "New password",
+      sendSmsCodeBtn: "Send code",
+      verifySmsCodeBtn: "Verify code",
+      signOutPhoneBtn: "Sign out",
+      authGuest: "Status: unverified • Supabase",
+      authVerified: "Verified: ",
+      enterPhoneToast: "Enter a phone number",
+      codeSentToast: "Verification code sent to",
+      enterCodeToast: "Enter the 6-digit SMS code",
+      phoneConfirmedToast: "Phone number verified",
+      passUpdatedToast: "Password updated",
+      signedOutToast: "Signed out"
     },
     tr: {
       pageTitle: "Fortuna Park — Site Portalı",
@@ -1379,18 +1447,12 @@ h1 {
       homeDesc: "Fortuna Park Sitesi, Gazipaşa Antalya'da havuzlu bahçesi, çocuk oyun alanı, spor salonu, saunası ve asansörü bulunan konut sitesidir.",
       btnDay: "Gündüz",
       btnEve: "Akşam",
-      btnHomePhotos: "Fotoğraflar",
-      btnHomeMap: "Harita",
       archBadge: "Fortuna Park Sitesi • Gazipaşa",
       archMoodDay: "Gündüz",
       archMoodEve: "Akşam",
       archHeadingDay: "Güneşli bahçe ve avlu",
       archHeadingEve: "Sıcak bahçe ve havuz",
       archAmenities: "Havuz • Çocuk alanı • Spor • Sauna • Asansör",
-      chipPool: "Havuz",
-      chipNotices: "Duyurular",
-      chipNearby: "Yakın yerler",
-      chipContacts: "İletişim",
       phCourtyard: "Avlu: havuz, çardak, çocuk oyun alanı",
       phLounge: "Lobide lounge alanı",
       phWood: "Ahşap ve rahat koltuklar",
@@ -1414,7 +1476,6 @@ h1 {
       noticeSaved: "Duyuru kaydedildi",
       noNotices: "Bu kategoride duyuru yok.",
       contactsTitle: "İletişim",
-      contactsToMapBtn: "Yakın harita",
       call: "Ara",
       copy: "Kopyala",
       copied: "Kopyalandı",
@@ -1437,7 +1498,25 @@ h1 {
       lblPhone: "Telefon / E-posta",
       profileSaved: "Profil kaydedildi",
       docsBtn: "Belgeler",
-      docNotReady: "Dosya henüz yüklenmedi"
+      docNotReady: "Dosya henüz yüklenmedi",
+      tabAuthLogin: "Telefonla giriş",
+      tabAuthReg: "Kayıt ol",
+      tabAuthReset: "Şifre sıfırlama",
+      lblAuthPhone: "Telefon numarası",
+      lblAuthPass: "Şifre",
+      lblAuthOtp: "SMS doğrulama kodu",
+      lblAuthNewPass: "Yeni şifre",
+      sendSmsCodeBtn: "Kod gönder",
+      verifySmsCodeBtn: "Kodu doğrula",
+      signOutPhoneBtn: "Çıkış",
+      authGuest: "Durum: doğrulanmadı • Supabase",
+      authVerified: "Doğrulandı: ",
+      enterPhoneToast: "Telefon numarası girin",
+      codeSentToast: "Doğrulama kodu gönderildi:",
+      enterCodeToast: "6 haneli SMS kodunu girin",
+      phoneConfirmedToast: "Telefon numarası doğrulandı",
+      passUpdatedToast: "Şifre güncellendi",
+      signedOutToast: "Çıkış yapıldı"
     }
   };
 
@@ -1586,11 +1665,13 @@ h1 {
   var mood = loadJson(KEYS.mood, "eve");
   if (["day", "eve"].indexOf(mood) === -1) mood = "eve";
 
+  var activeView = "home";
   var noticeFilter = "all";
   var nearbyCat = "all";
   var activeDocCat = 0;
   var docsOpen = false;
   var editingProfile = false;
+  var authMode = "login";
   var toastTimer = null;
 
   function tr(key) {
@@ -1608,7 +1689,7 @@ h1 {
     el.textContent = msg;
     el.classList.add("on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2200);
+    toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2300);
   }
 
   function copyStr(str) {
@@ -1641,14 +1722,19 @@ h1 {
   }
 
   /* ========================================================================
-     SECTION NAVIGATION (EXACT 6 TABS) & DAY/EVENING SWITCHER
+     SECTION NAVIGATION + SWIPE LEFT/RIGHT + DAY/EVENING
      ======================================================================== */
-  var VIEWS = ["home", "photos", "notices", "contacts", "nearby", "profile"];
-
   function goView(v) {
     if (VIEWS.indexOf(v) === -1) v = "home";
+    activeView = v;
     $$(".view").forEach(function (sec) { sec.classList.toggle("on", sec.id === v); });
-    $$(".tab").forEach(function (btn) { btn.classList.toggle("on", btn.dataset.v === v); });
+    $$(".tab").forEach(function (btn) {
+      var on = btn.dataset.v === v;
+      btn.classList.toggle("on", on);
+      if (on && btn.scrollIntoView) {
+        try { btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+      }
+    });
     if (location.hash !== "#" + v) {
       try { history.replaceState(null, "", "#" + v); } catch (e) {}
     }
@@ -1659,13 +1745,35 @@ h1 {
   });
 
   $("#brandBtn").addEventListener("click", function () { goView("home"); });
-  $("#btnHomePhotos").addEventListener("click", function () { goView("photos"); });
-  $("#btnHomeMap").addEventListener("click", function () { goView("nearby"); });
-  $("#contactsToMapBtn").addEventListener("click", function () { goView("nearby"); });
 
-  $$("#home .chip").forEach(function (ch) {
-    ch.addEventListener("click", function () { goView(ch.dataset.go || "home"); });
-  });
+  (function initSwipe() {
+    var mainEl = $("#swipeMain");
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+
+    mainEl.addEventListener("touchstart", function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      if ($("#lbModal").classList.contains("open") || $("#noticeModal").classList.contains("open")) return;
+      var t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      tracking = true;
+    }, { passive: true });
+
+    mainEl.addEventListener("touchend", function (e) {
+      if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        var idx = VIEWS.indexOf(activeView);
+        if (dx < 0 && idx < VIEWS.length - 1) goView(VIEWS[idx + 1]);
+        else if (dx > 0 && idx > 0) goView(VIEWS[idx - 1]);
+      }
+    }, { passive: true });
+  })();
 
   function setMood(m) {
     mood = m === "day" ? "day" : "eve";
@@ -1709,7 +1817,7 @@ h1 {
   lbModal.addEventListener("click", function (e) { if (e.target === lbModal) closeLb(); });
 
   /* ========================================================================
-     NOTICES (FILTER + ADD MODAL + LOCALSTORAGE)
+     NOTICES
      ======================================================================== */
   var noticeModal = $("#noticeModal");
 
@@ -1874,7 +1982,7 @@ h1 {
   }
 
   /* ========================================================================
-     NEARBY PLACES MAP FROM GAZİPAŞA ADDRESS
+     NEARBY PLACES MAP
      ======================================================================== */
   function renderNearby() {
     var listEl = $("#placesList");
@@ -1920,7 +2028,137 @@ h1 {
   });
 
   /* ========================================================================
-     PROFILE & PRESERVED DOCS SUBSECTIONS
+     SUPABASE PHONE AUTH + OTP VERIFICATION + PASSWORD RECOVERY
+     ======================================================================== */
+  function normalizePhone(raw) {
+    var cleaned = String(raw || "").trim().replace(/[^\d+]/g, "");
+    if (!cleaned) return "";
+    return cleaned.charAt(0) === "+" ? cleaned : "+" + cleaned;
+  }
+
+  function getAuthState() {
+    return Object.assign({ phone: "", verified: false }, loadJson(KEYS.auth, null) || {});
+  }
+
+  function setAuthState(next) {
+    saveJson(KEYS.auth, next);
+    renderAuthUi();
+  }
+
+  function hasSupabaseCreds() {
+    return !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+  }
+
+  function supabaseAuthRequest(path, bodyObj) {
+    if (!hasSupabaseCreds()) return Promise.resolve({ localOnly: true });
+    return fetch(SUPABASE_CONFIG.url.replace(/\/+$/, "") + "/auth/v1/" + path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_CONFIG.anonKey,
+        "Authorization": "Bearer " + SUPABASE_CONFIG.anonKey
+      },
+      body: JSON.stringify(bodyObj)
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) {
+          throw new Error((data && (data.msg || data.message || data.error_description)) || "Supabase error");
+        }
+        return data;
+      });
+    });
+  }
+
+  function renderAuthUi() {
+    var st = getAuthState();
+    $$("#authModeTabs button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.authmode === authMode);
+    });
+    $("#authPassCol").style.display = authMode === "reset" ? "none" : "flex";
+    $("#authNewPassCol").style.display = authMode === "reset" ? "flex" : "none";
+    $("#signOutPhoneBtn").style.display = st.verified ? "inline-flex" : "none";
+    if (st.phone && !$("#authPhone").value) $("#authPhone").value = st.phone;
+
+    if (st.verified && st.phone) {
+      $("#authStatusLine").textContent = tr("authVerified") + st.phone;
+    } else {
+      $("#authStatusLine").textContent = tr("authGuest");
+    }
+  }
+
+  $$("#authModeTabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      authMode = b.dataset.authmode || "login";
+      renderAuthUi();
+    });
+  });
+
+  $("#sendSmsCodeBtn").addEventListener("click", function () {
+    var phone = normalizePhone($("#authPhone").value);
+    if (!phone) {
+      toast(tr("enterPhoneToast"));
+      return;
+    }
+    var pass = $("#authPass").value;
+    var payload = authMode === "register" && pass
+      ? { phone: phone, password: pass, options: { channel: "sms" } }
+      : { phone: phone, options: { channel: "sms" } };
+
+    supabaseAuthRequest("otp", payload).then(function () {
+      toast(tr("codeSentToast") + " " + phone);
+    }).catch(function (err) {
+      toast(err.message || "SMS error");
+    });
+  });
+
+  $("#verifySmsCodeBtn").addEventListener("click", function () {
+    var phone = normalizePhone($("#authPhone").value);
+    var token = ($("#authOtp").value || "").trim();
+    if (!phone) {
+      toast(tr("enterPhoneToast"));
+      return;
+    }
+    if (!token) {
+      toast(tr("enterCodeToast"));
+      return;
+    }
+
+    supabaseAuthRequest("verify", {
+      type: "sms",
+      phone: phone,
+      token: token
+    }).then(function (data) {
+      setAuthState({ phone: phone, verified: true });
+      $("#pPhone").value = phone;
+      var nextPass = ($("#authNewPass").value || "").trim();
+      if (authMode === "reset" && nextPass && hasSupabaseCreds() && data && data.access_token) {
+        return fetch(SUPABASE_CONFIG.url.replace(/\/+$/, "") + "/auth/v1/user", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_CONFIG.anonKey,
+            "Authorization": "Bearer " + data.access_token
+          },
+          body: JSON.stringify({ password: nextPass })
+        }).then(function () {
+          toast(tr("passUpdatedToast"));
+        });
+      }
+      toast(authMode === "reset" ? tr("passUpdatedToast") : tr("phoneConfirmedToast"));
+    }).catch(function (err) {
+      toast(err.message || "OTP error");
+    });
+  });
+
+  $("#signOutPhoneBtn").addEventListener("click", function () {
+    setAuthState({ phone: "", verified: false });
+    $("#authOtp").value = "";
+    $("#authNewPass").value = "";
+    toast(tr("signedOutToast"));
+  });
+
+  /* ========================================================================
+     PROFILE & DOCS SUBSECTIONS
      ======================================================================== */
   function getProfile() {
     return Object.assign({}, DEFAULT_PROFILE, loadJson(KEYS.profile, null) || {});
@@ -1928,9 +2166,10 @@ h1 {
 
   function fillProfile() {
     var p = getProfile();
+    var st = getAuthState();
     $("#pName").value = p.name;
     $("#pApt").value = p.apt;
-    $("#pPhone").value = p.phone;
+    $("#pPhone").value = st.verified && st.phone ? st.phone : p.phone;
   }
 
   function setEditMode(on) {
@@ -2016,18 +2255,19 @@ h1 {
   });
 
   /* ========================================================================
-     LANGUAGE SWITCHER (RU / EN / TR) & INIT
+     LANGUAGE SWITCHER & INIT
      ======================================================================== */
   var TEXT_MAP = [
     "hdrLocation", "navHome", "navPhotos", "navNotices", "navContacts", "navNearby", "navProfile",
-    "homeTitle", "homeDesc", "btnDay", "btnEve", "btnHomePhotos", "btnHomeMap",
-    "archBadge", "archAmenities", "chipPool", "chipNotices", "chipNearby", "chipContacts",
+    "homeTitle", "homeDesc", "btnDay", "btnEve", "archBadge", "archAmenities",
     "lbCloseBtn", "noticeModalCancel", "noticesTitle", "nFltAll", "nFltService", "nFltBoard", "nFltLife",
     "openNoticeModalBtn", "noticeModalTitle", "lblNoticeCat", "lblNoticeTitle", "lblNoticeBody", "noticeModalSubmit",
-    "contactsTitle", "contactsToMapBtn", "nearbyTitle",
+    "contactsTitle", "nearbyTitle",
     "mFltAll", "mFltSea", "mFltMarket", "mFltCafe", "mFltHealth", "mFltPark",
     "pinAddress", "pinCoords", "nearbyHint",
-    "profileHeading", "saveProfileBtn", "cancelProfileBtn", "lblName", "lblApt", "lblPhone", "toggleDocsBtn"
+    "profileHeading", "saveProfileBtn", "cancelProfileBtn", "lblName", "lblApt", "lblPhone", "toggleDocsBtn",
+    "tabAuthLogin", "tabAuthReg", "tabAuthReset", "lblAuthPhone", "lblAuthPass", "lblAuthOtp", "lblAuthNewPass",
+    "sendSmsCodeBtn", "verifySmsCodeBtn", "signOutPhoneBtn"
   ];
 
   function applyLang(l) {
@@ -2055,6 +2295,7 @@ h1 {
     if (!editingProfile) $("#editProfileBtn").textContent = tr("editBtn");
 
     setMood(mood);
+    renderAuthUi();
     renderNotices();
     renderContacts();
     renderNearby();
