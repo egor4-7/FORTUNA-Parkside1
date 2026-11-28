@@ -237,10 +237,18 @@ main {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px) scale(0.992);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .view.on {
   display: grid;
+}
+
+.view.vis {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 #home {
@@ -531,6 +539,30 @@ h1 {
   white-space: pre-line;
 }
 
+.notice-att-img {
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: block;
+  object-fit: cover;
+}
+
+.notice-att-file {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--glass-soft);
+  font-size: 12px;
+  color: var(--white);
+  text-decoration: none;
+}
+
 #contacts {
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -605,7 +637,7 @@ h1 {
 
 .nearby-split {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1.15fr 0.95fr;
   gap: 14px;
   height: 100%;
   min-height: 0;
@@ -616,44 +648,36 @@ h1 {
   border-radius: 24px;
   background: var(--glass-dark);
   backdrop-filter: blur(20px);
-  padding: 16px 18px 20px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
-.map-radar {
+.gmap-frame-wrap {
   flex: 1;
-  min-height: 165px;
-  border-radius: 20px;
+  min-height: 180px;
+  border-radius: 18px;
+  overflow: hidden;
   border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(235, 152, 92, 0.24) 0%, rgba(86, 57, 39, 0.36) 52%, rgba(24, 15, 11, 0.88) 100%);
+  background: rgba(24, 15, 11, 0.65);
+}
+
+.gmap-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.map-footer-bar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-}
-
-.pin-badge {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.pin-sub {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 12px;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .places-panel {
@@ -788,44 +812,6 @@ h1 {
   opacity: 0.92;
 }
 
-.docs-drawer-box {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.docs-cats-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.docs-sub-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.docs-sub-item {
-  padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--glass);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-}
-
-.docs-sub-item small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
 #toast {
   position: fixed;
   z-index: 30;
@@ -860,10 +846,13 @@ h1 {
   background: rgba(16, 10, 7, 0.8);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
 }
 
 .modal-bg.open {
   display: flex;
+  opacity: 1;
 }
 
 .modal-card {
@@ -968,7 +957,10 @@ h1 {
     overflow-y: auto;
     padding-bottom: 12px;
   }
-  .map-card,
+  .map-card {
+    min-height: 290px;
+    flex: none;
+  }
   .places-panel {
     overflow: visible;
     flex: none;
@@ -1009,7 +1001,7 @@ h1 {
 
 <main id="swipeMain">
   <!-- 1. ГЛАВНАЯ -->
-  <section class="view on" id="home" aria-labelledby="homeTitle">
+  <section class="view on vis" id="home" aria-labelledby="homeTitle">
     <div>
       <h1 id="homeTitle">Спокойный дом с садом и бассейном</h1>
       <p id="homeDesc">Fortuna Park Sitesi — жилой комплекс в Газипаше, Анталья. Уютный двор с бассейном, детская площадка, спортзал, сауна и лифт.</p>
@@ -1083,7 +1075,7 @@ h1 {
     </div>
   </section>
 
-  <!-- 5. КАРТА БЛИЖАЙШИХ МЕСТ -->
+  <!-- 5. КАРТА БЛИЖАЙШИХ МЕСТ (ГУГЛ КАРТА) -->
   <section class="view" id="nearby" aria-labelledby="nearbyTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="nearbyTitle">Карта ближайших мест от адреса дома</h2>
@@ -1099,30 +1091,31 @@ h1 {
 
     <div class="nearby-split">
       <div class="map-card">
-        <div class="map-radar">
-          <div class="pin-badge" id="pinAddress">Fortuna Park Sitesi • Газипаша</div>
-          <div class="pin-sub" id="pinCoords">Газипаша, Анталья • 36.2684° N, 32.3092° E</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-            <a class="btn-accent" id="gmapsLink" href="https://www.google.com/maps/search/?api=1&query=36.2684,32.3092" target="_blank" rel="noopener">Google Maps</a>
-            <a class="mini-btn" id="osmLink" href="https://www.openstreetmap.org/?mlat=36.2684&mlon=32.3092#map=15/36.2684/32.3092" target="_blank" rel="noopener">OpenStreetMap</a>
-          </div>
+        <div class="gmap-frame-wrap">
+          <iframe
+            id="googleMapFrame"
+            title="Google Map Gazipaşa"
+            src="https://maps.google.com/maps?q=36.2684,32.3092&z=15&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
-        <div class="place-meta" id="nearbyHint">Ориентировочные расстояния и время ходьбы от входа в Fortuna Park Sitesi (Газипаша).</div>
+        <div class="map-footer-bar">
+          <div class="place-meta" id="nearbyHint">Fortuna Park Sitesi • Газипаша, Анталья (36.2684° N, 32.3092° E).</div>
+          <a class="btn-accent" id="gmapsLink" href="https://www.google.com/maps/search/?api=1&query=36.2684,32.3092" target="_blank" rel="noopener">Google Maps</a>
+        </div>
       </div>
 
       <div class="places-panel" id="placesList"></div>
     </div>
   </section>
 
-  <!-- 6. ПРОФИЛЬ (АВТОРИЗАЦИЯ И ВОССТАНОВЛЕНИЕ ПАРОЛЯ ПО ТЕЛЕФОНУ + ДОКУМЕНТЫ) -->
+  <!-- 6. ПРОФИЛЬ -->
   <section class="view" id="profile" aria-label="Профиль">
     <div class="profile-single-card">
       <div class="profile-top">
         <h2 id="profileHeading">Профиль</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="pill-btn" id="toggleDocsBtn">Документы</button>
-          <button type="button" class="pill-btn" id="editProfileBtn">Изменить</button>
-        </div>
+        <button type="button" class="pill-btn" id="editProfileBtn">Изменить</button>
       </div>
 
       <div class="auth-box" id="phoneAuthBox">
@@ -1181,11 +1174,6 @@ h1 {
           <button type="button" class="pill-btn" id="cancelProfileBtn" style="display:none">Отмена</button>
         </div>
       </form>
-
-      <div class="docs-drawer-box" id="docsDrawer" style="display:none">
-        <div class="docs-cats-strip" id="docsCatTabs"></div>
-        <div class="docs-sub-list" id="docsSubList"></div>
-      </div>
     </div>
   </section>
 </main>
@@ -1215,7 +1203,7 @@ h1 {
 </div>
 
 <div class="modal-bg" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
-  <div class="modal-card" style="max-width:500px">
+  <div class="modal-card" style="max-width:520px">
     <div class="modal-head">
       <h3 id="noticeModalTitle">Новое объявление</h3>
       <button type="button" class="btn-close" id="noticeModalClose">Закрыть</button>
@@ -1235,7 +1223,12 @@ h1 {
       </div>
       <div class="field-col">
         <label for="nBody" id="lblNoticeBody">Текст</label>
-        <textarea class="input-ctl" id="nBody" rows="4" required></textarea>
+        <textarea class="input-ctl" id="nBody" rows="3" required></textarea>
+      </div>
+      <div class="field-col">
+        <label for="nAttach" id="lblNoticeAttach">Файл или фотография</label>
+        <input class="input-ctl" id="nAttach" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+        <div class="place-meta" id="nAttachPreview" style="display:none"></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px">
         <button type="button" class="btn-close" id="noticeModalCancel">Отмена</button>
@@ -1249,7 +1242,6 @@ h1 {
 (function () {
   "use strict";
 
-  /* Подставьте URL и anon key вашего проекта Supabase */
   var SUPABASE_CONFIG = {
     url: "",
     anonKey: ""
@@ -1258,7 +1250,7 @@ h1 {
   var KEYS = {
     lang: "fp_gazipasa_lang_v1",
     mood: "fp_gazipasa_mood_v1",
-    notices: "fp_gazipasa_notices_v1",
+    notices: "fp_gazipasa_notices_v2",
     profile: "fp_gazipasa_profile_v1",
     auth: "fp_gazipasa_phone_auth_v1"
   };
@@ -1304,6 +1296,7 @@ h1 {
       lblNoticeCat: "Раздел",
       lblNoticeTitle: "Заголовок",
       lblNoticeBody: "Текст",
+      lblNoticeAttach: "Файл или фотография",
       noticeModalSubmit: "Сохранить",
       noticeSaved: "Объявление сохранено",
       noNotices: "Объявлений в этом разделе нет.",
@@ -1318,9 +1311,7 @@ h1 {
       mFltCafe: "Кафе",
       mFltHealth: "Аптеки",
       mFltPark: "Парк и остановки",
-      pinAddress: "Fortuna Park Sitesi • Газипаша",
-      pinCoords: "Газипаша, Анталья • 36.2684° N, 32.3092° E",
-      nearbyHint: "Ориентировочные расстояния и время ходьбы от входа в Fortuna Park Sitesi (Газипаша).",
+      nearbyHint: "Fortuna Park Sitesi • Газипаша, Анталья (36.2684° N, 32.3092° E).",
       mapOpen: "На карте",
       profileHeading: "Профиль",
       editBtn: "Изменить",
@@ -1329,8 +1320,6 @@ h1 {
       lblApt: "Квартира",
       lblPhone: "Телефон / Email",
       profileSaved: "Профиль сохранён",
-      docsBtn: "Документы",
-      docNotReady: "Файл пока не загружен",
       tabAuthLogin: "Вход по телефону",
       tabAuthReg: "Регистрация",
       tabAuthReset: "Восстановить пароль",
@@ -1388,6 +1377,7 @@ h1 {
       lblNoticeCat: "Category",
       lblNoticeTitle: "Title",
       lblNoticeBody: "Message",
+      lblNoticeAttach: "File or photo",
       noticeModalSubmit: "Save",
       noticeSaved: "Notice saved",
       noNotices: "No notices in this category.",
@@ -1402,9 +1392,7 @@ h1 {
       mFltCafe: "Cafes",
       mFltHealth: "Pharmacies",
       mFltPark: "Park & stops",
-      pinAddress: "Fortuna Park Sitesi • Gazipaşa",
-      pinCoords: "Gazipaşa, Antalya • 36.2684° N, 32.3092° E",
-      nearbyHint: "Approximate distances and walking times from Fortuna Park Sitesi entrance (Gazipaşa).",
+      nearbyHint: "Fortuna Park Sitesi • Gazipaşa, Antalya (36.2684° N, 32.3092° E).",
       mapOpen: "Map",
       profileHeading: "Profile",
       editBtn: "Edit",
@@ -1413,8 +1401,6 @@ h1 {
       lblApt: "Apartment",
       lblPhone: "Phone / Email",
       profileSaved: "Profile saved",
-      docsBtn: "Documents",
-      docNotReady: "File not uploaded yet",
       tabAuthLogin: "Phone sign-in",
       tabAuthReg: "Sign up",
       tabAuthReset: "Reset password",
@@ -1472,6 +1458,7 @@ h1 {
       lblNoticeCat: "Kategori",
       lblNoticeTitle: "Başlık",
       lblNoticeBody: "Metin",
+      lblNoticeAttach: "Dosya veya fotoğraf",
       noticeModalSubmit: "Kaydet",
       noticeSaved: "Duyuru kaydedildi",
       noNotices: "Bu kategoride duyuru yok.",
@@ -1486,9 +1473,7 @@ h1 {
       mFltCafe: "Kafeler",
       mFltHealth: "Eczaneler",
       mFltPark: "Park ve duraklar",
-      pinAddress: "Fortuna Park Sitesi • Gazipaşa",
-      pinCoords: "Gazipaşa, Antalya • 36.2684° N, 32.3092° E",
-      nearbyHint: "Gazipaşa Fortuna Park Sitesi girişinden yaklaşık mesafeler ve yürüme süreleri.",
+      nearbyHint: "Fortuna Park Sitesi • Gazipaşa, Antalya (36.2684° N, 32.3092° E).",
       mapOpen: "Harita",
       profileHeading: "Profil",
       editBtn: "Düzenle",
@@ -1497,8 +1482,6 @@ h1 {
       lblApt: "Daire",
       lblPhone: "Telefon / E-posta",
       profileSaved: "Profil kaydedildi",
-      docsBtn: "Belgeler",
-      docNotReady: "Dosya henüz yüklenmedi",
       tabAuthLogin: "Telefonla giriş",
       tabAuthReg: "Kayıt ol",
       tabAuthReset: "Şifre sıfırlama",
@@ -1519,16 +1502,6 @@ h1 {
       signedOutToast: "Çıkış yapıldı"
     }
   };
-
-  var DOCS = [
-    { n: "Устав", g: [{ i: ["Устав ЖК"] }] },
-    { n: "Законы и положения", g: [{ i: ["Федеральные законы", "Нормативные документы", "Положения, относящиеся к ЖК"] }] },
-    { n: "Сметы", g: [{ i: ["Смета"] }] },
-    { n: "Финансы", g: [{ i: ["Отчёт ревизионной комиссии"] }] },
-    { n: "Договоры", g: [{ t: "Договоры с организациями", i: ["Вывоз отходов"] }] },
-    { n: "Решения", g: [{ i: ["Приказы и решения правления"] }] },
-    { n: "Архив", g: [{ i: ["Архивные сметы", "Архивные приказы и решения правления"] }] }
-  ];
 
   var DEFAULT_NOTICES = [
     {
@@ -1668,10 +1641,9 @@ h1 {
   var activeView = "home";
   var noticeFilter = "all";
   var nearbyCat = "all";
-  var activeDocCat = 0;
-  var docsOpen = false;
   var editingProfile = false;
   var authMode = "login";
+  var pendingAttachment = null;
   var toastTimer = null;
 
   function tr(key) {
@@ -1721,13 +1693,27 @@ h1 {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   }
 
-  /* ========================================================================
-     SECTION NAVIGATION + SWIPE LEFT/RIGHT + DAY/EVENING
-     ======================================================================== */
+  function gmapEmbedSrc(q) {
+    return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=15&output=embed";
+  }
+
   function goView(v) {
     if (VIEWS.indexOf(v) === -1) v = "home";
     activeView = v;
-    $$(".view").forEach(function (sec) { sec.classList.toggle("on", sec.id === v); });
+    $$(".view").forEach(function (sec) {
+      var isTarget = sec.id === v;
+      if (isTarget) {
+        sec.classList.add("on");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            sec.classList.add("vis");
+          });
+        });
+      } else {
+        sec.classList.remove("vis");
+        sec.classList.remove("on");
+      }
+    });
     $$(".tab").forEach(function (btn) {
       var on = btn.dataset.v === v;
       btn.classList.toggle("on", on);
@@ -1789,9 +1775,6 @@ h1 {
     b.addEventListener("click", function () { setMood(b.dataset.mood); });
   });
 
-  /* ========================================================================
-     PHOTOS LIGHTBOX
-     ======================================================================== */
   var lbModal = $("#lbModal");
   var PHOTO_KEYS = {
     courtyard: "phCourtyard",
@@ -1817,7 +1800,7 @@ h1 {
   lbModal.addEventListener("click", function (e) { if (e.target === lbModal) closeLb(); });
 
   /* ========================================================================
-     NOTICES
+     NOTICES + FILE / PHOTO ATTACHMENT
      ======================================================================== */
   var noticeModal = $("#noticeModal");
 
@@ -1876,6 +1859,24 @@ h1 {
       card.appendChild(top);
       card.appendChild(h3);
       card.appendChild(p);
+
+      if (item.attachment && item.attachment.dataUrl) {
+        if (item.attachment.isImage) {
+          var img = document.createElement("img");
+          img.className = "notice-att-img";
+          img.src = item.attachment.dataUrl;
+          img.alt = item.attachment.name || "Photo";
+          card.appendChild(img);
+        } else {
+          var link = document.createElement("a");
+          link.className = "notice-att-file";
+          link.href = item.attachment.dataUrl;
+          link.download = item.attachment.name || "file";
+          link.textContent = item.attachment.name || "Файл";
+          card.appendChild(link);
+        }
+      }
+
       box.appendChild(card);
     });
   }
@@ -1888,10 +1889,37 @@ h1 {
     });
   });
 
+  $("#nAttach").addEventListener("change", function () {
+    pendingAttachment = null;
+    var prev = $("#nAttachPreview");
+    prev.style.display = "none";
+    prev.textContent = "";
+    var file = this.files && this.files[0];
+    if (!file) return;
+
+    var isImage = /^image\//.test(file.type);
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      pendingAttachment = {
+        name: file.name,
+        type: file.type || "application/octet-stream",
+        isImage: isImage,
+        dataUrl: ev.target && ev.target.result ? ev.target.result : ""
+      };
+      prev.textContent = file.name;
+      prev.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  });
+
   function openNoticeModal() {
+    pendingAttachment = null;
     $("#nTitle").value = "";
     $("#nBody").value = "";
     $("#nCat").value = "service";
+    $("#nAttach").value = "";
+    $("#nAttachPreview").style.display = "none";
+    $("#nAttachPreview").textContent = "";
     noticeModal.classList.add("open");
     $("#nTitle").focus();
   }
@@ -1914,17 +1942,16 @@ h1 {
       cat: $("#nCat").value || "service",
       date: new Date().toISOString().slice(0, 10),
       title: { ru: tVal, en: tVal, tr: tVal },
-      body: { ru: bVal, en: bVal, tr: bVal }
+      body: { ru: bVal, en: bVal, tr: bVal },
+      attachment: pendingAttachment
     });
     saveJson(KEYS.notices, all);
+    pendingAttachment = null;
     closeNoticeModal();
     renderNotices();
     toast(tr("noticeSaved"));
   });
 
-  /* ========================================================================
-     CONTACTS
-     ======================================================================== */
   function renderContacts() {
     var grid = $("#contactsList");
     grid.innerHTML = "";
@@ -1981,9 +2008,6 @@ h1 {
     });
   }
 
-  /* ========================================================================
-     NEARBY PLACES MAP
-     ======================================================================== */
   function renderNearby() {
     var listEl = $("#placesList");
     listEl.innerHTML = "";
@@ -2006,15 +2030,18 @@ h1 {
       left.appendChild(title);
       left.appendChild(meta);
 
-      var a = document.createElement("a");
-      a.className = "mini-btn";
-      a.href = gmapHref(p.q);
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = tr("mapOpen");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini-btn";
+      b.textContent = tr("mapOpen");
+      b.addEventListener("click", function () {
+        $("#googleMapFrame").src = gmapEmbedSrc(p.q);
+        $("#gmapsLink").href = gmapHref(p.q);
+        $("#nearbyHint").textContent = loc(p.name) + " • " + loc(p.meta);
+      });
 
       row.appendChild(left);
-      row.appendChild(a);
+      row.appendChild(b);
       listEl.appendChild(row);
     });
   }
@@ -2027,9 +2054,6 @@ h1 {
     });
   });
 
-  /* ========================================================================
-     SUPABASE PHONE AUTH + OTP VERIFICATION + PASSWORD RECOVERY
-     ======================================================================== */
   function normalizePhone(raw) {
     var cleaned = String(raw || "").trim().replace(/[^\d+]/g, "");
     if (!cleaned) return "";
@@ -2157,9 +2181,6 @@ h1 {
     toast(tr("signedOutToast"));
   });
 
-  /* ========================================================================
-     PROFILE & DOCS SUBSECTIONS
-     ======================================================================== */
   function getProfile() {
     return Object.assign({}, DEFAULT_PROFILE, loadJson(KEYS.profile, null) || {});
   }
@@ -2204,68 +2225,15 @@ h1 {
     toast(tr("profileSaved"));
   });
 
-  function renderDocsSubsections() {
-    var tabsWrap = $("#docsCatTabs");
-    var listWrap = $("#docsSubList");
-    tabsWrap.innerHTML = "";
-    listWrap.innerHTML = "";
-
-    DOCS.forEach(function (cat, idx) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "flt-btn" + (idx === activeDocCat ? " on" : "");
-      b.textContent = loc(cat.n);
-      b.addEventListener("click", function () {
-        activeDocCat = idx;
-        renderDocsSubsections();
-      });
-      tabsWrap.appendChild(b);
-    });
-
-    var current = DOCS[activeDocCat] || DOCS[0];
-    current.g.forEach(function (grp) {
-      if (grp.t) {
-        var gh = document.createElement("div");
-        gh.className = "place-meta";
-        gh.style.fontWeight = "600";
-        gh.style.marginTop = "4px";
-        gh.textContent = loc(grp.t);
-        listWrap.appendChild(gh);
-      }
-      grp.i.forEach(function (subName) {
-        var row = document.createElement("div");
-        row.className = "docs-sub-item";
-        var span = document.createElement("span");
-        span.textContent = loc(subName);
-        var small = document.createElement("small");
-        small.textContent = "PDF";
-        row.appendChild(span);
-        row.appendChild(small);
-        row.addEventListener("click", function () { toast(tr("docNotReady")); });
-        row.style.cursor = "pointer";
-        listWrap.appendChild(row);
-      });
-    });
-  }
-
-  $("#toggleDocsBtn").addEventListener("click", function () {
-    docsOpen = !docsOpen;
-    $("#docsDrawer").style.display = docsOpen ? "flex" : "none";
-    if (docsOpen) renderDocsSubsections();
-  });
-
-  /* ========================================================================
-     LANGUAGE SWITCHER & INIT
-     ======================================================================== */
   var TEXT_MAP = [
     "hdrLocation", "navHome", "navPhotos", "navNotices", "navContacts", "navNearby", "navProfile",
     "homeTitle", "homeDesc", "btnDay", "btnEve", "archBadge", "archAmenities",
     "lbCloseBtn", "noticeModalCancel", "noticesTitle", "nFltAll", "nFltService", "nFltBoard", "nFltLife",
-    "openNoticeModalBtn", "noticeModalTitle", "lblNoticeCat", "lblNoticeTitle", "lblNoticeBody", "noticeModalSubmit",
+    "openNoticeModalBtn", "noticeModalTitle", "lblNoticeCat", "lblNoticeTitle", "lblNoticeBody", "lblNoticeAttach", "noticeModalSubmit",
     "contactsTitle", "nearbyTitle",
     "mFltAll", "mFltSea", "mFltMarket", "mFltCafe", "mFltHealth", "mFltPark",
-    "pinAddress", "pinCoords", "nearbyHint",
-    "profileHeading", "saveProfileBtn", "cancelProfileBtn", "lblName", "lblApt", "lblPhone", "toggleDocsBtn",
+    "nearbyHint", "gmapsLink",
+    "profileHeading", "saveProfileBtn", "cancelProfileBtn", "lblName", "lblApt", "lblPhone",
     "tabAuthLogin", "tabAuthReg", "tabAuthReset", "lblAuthPhone", "lblAuthPass", "lblAuthOtp", "lblAuthNewPass",
     "sendSmsCodeBtn", "verifySmsCodeBtn", "signOutPhoneBtn"
   ];
@@ -2299,7 +2267,6 @@ h1 {
     renderNotices();
     renderContacts();
     renderNearby();
-    if (docsOpen) renderDocsSubsections();
   }
 
   $$("#langSwitch button").forEach(function (b) {
